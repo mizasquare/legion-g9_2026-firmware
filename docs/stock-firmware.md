@@ -313,7 +313,7 @@ What it does:
 
 | job | message | detail |
 |---|---|---|
-| left-side inputs | `02`, to main | one packet with a 32-bit button word, left stick X and Y, left trigger. Raw values: calibration, dead zones and debounce of the word are not done on this side of the link, the main chip uses the word as it comes |
+| left-side inputs | `02`, to main | one packet with a 32-bit button word, left stick X and Y, left trigger. The analog values are raw: calibration and dead zones are applied by the main chip. The button word is used as it comes, the main chip does not debounce it |
 | identity | `0F`, to main | a 4 or 8 byte unique id and one more byte. The main chip acknowledges with a 1-byte `0F`. The id is what vendor command `50` returns as the "chip ID". The extra byte is copied to RAM `0x5eb2` and goes out in the factory ident reply next to the main firmware version, so it is probably the second chip's firmware version (inferred) |
 | settings storage | `FA` both ways, `F9` to it | it keeps the settings block (0x576 bytes on 2025, 0x5D6 on 2026) and hands it back at boot. The main chip checks the block itself (first-boot marker, CRC16 of the profile and of each macro) and resets what fails |
 | left grip LEDs | `F7`, to it | 15 bytes, final G R B values for five LEDs. Effects and brightness are computed on the main chip |
@@ -361,8 +361,8 @@ packets match what the code shows here. Two of its observations are explained by
 
 - "The DS5 mode value leads to Xbox": for mode value 8 with submode 1 the handler switches to mode 4 and
   then falls through into the branch that switches to mode 6 (2025 `0x1e21530`-`0x1e2155c`).
-- "Ring byte 10 is ignored": it is stored only when the effect is rainbow, and used as the brightness in
-  that effect.
+- "Ring byte 10 is ignored": by the code it is stored only when the written effect is rainbow, and used
+  as the brightness in that effect. With any other effect the write is dropped, which is what they saw.
 
 Everything that app configures is stored by the second chip and executed by the main chip.
 
