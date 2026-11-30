@@ -302,6 +302,70 @@ Hook points of the 2025 per-LED patch and where they are in 2026 (all checked in
 In the 2026 handler the packet pointer is r15 (r13 in 2025), and r13 must hold `0x5f20` when rejoining the
 reply code.
 
+## The second chip
+
+Its firmware is in no package: the G9 and G9 2026 zips hold only `ota.bin`, which is the main chip's image,
+and the image has no blob for another processor. So everything below is what the main chip's side of the
+UART shows. Every send site and the whole receive parser were read (2025 `0x1e22672`-`0x1e2281e`, sends
+through `FUN_01e18252` with channel `0x6264`), so the message list is complete for this firmware.
+
+What it does:
+
+| job | message | detail |
+|---|---|---|
+| left-side inputs | `02`, to main | one packet with a 32-bit button word, left stick X and Y, left trigger. Raw values: calibration, dead zones and debounce of the word are not done on this side of the link, the main chip uses the word as it comes |
+| identity | `0F`, to main | a 4 or 8 byte unique id and one more byte. The main chip acknowledges with a 1-byte `0F`. The id is what vendor command `50` returns as the "chip ID". The extra byte is copied to RAM `0x5eb2` and goes out in the factory ident reply next to the main firmware version, so it is probably the second chip's firmware version (inferred) |
+| settings storage | `FA` both ways, `F9` to it | it keeps the settings block (0x576 bytes on 2025, 0x5D6 on 2026) and hands it back at boot. The main chip checks the block itself (first-boot marker, CRC16 of the profile and of each macro) and resets what fails |
+| left grip LEDs | `F7`, to it | 15 bytes, final G R B values for five LEDs. Effects and brightness are computed on the main chip |
+| left motor | `F1`, to it | one byte, the level |
+
+What it does not do: it is never told the USB mode, the remap table, macros, turbo, dead zones or lighting
+settings in any form it could act on. There is no message for them. Remap, macros, turbo, dead zones,
+quick trigger, lighting effects and the USB modes all run in the main chip, on data that happens to be
+stored on the other side. There is also no update message, so this firmware cannot reflash the second chip.
+
+Consequences:
+
+- Settings survive a reflash of the main chip, in both directions. A patched image starts with whatever
+  the stock one saved, and the stock image later sees whatever a patched one saved.
+- The block layout differs between the models (size, macro record size, offsets after the macro table). A
+  2025 image on 2026 hardware would read and write the wrong layout. Do not cross-flash.
+- M, the D-pad and the left paddles arrive in the same `02` packet, so a combo of M and a D-pad direction
+  has no skew between the two halves. What the second chip does to M before sending it (the upstream
+  author saw M arrive stretched and sometimes lost on 2025) cannot be read from here.
+
+Not known: the chip type, its packet rate, its own debounce, whether it can be updated at all.
+For comparison, the G9 Pro package has `main.bin` and `dsp.bin` and the G7 package has three images, so
+other models of the family do ship firmware for more than one chip. The G9 packages do not.
+
+### Watching the second chip's inputs without a patch
+
+Vendor command `08 02` takes a submode. With submode 2 (`08 02 07 01 01 02 15`) the main chip stops sending
+the gamepad report and instead sends its input state on the vendor interface, at most every 4 ms and only
+when something changed (2026 `0x1e1ceb4`):
+
+```
+43 A1 C8 <w0 w1 w2 w3> <LX hi lo> <LY hi lo> <RX hi lo> <RY hi lo> <LT> <RT> 00 00 ...   37 bytes
+```
+
+`w0..w3` is the button word after the mapper and before the mode conversion, little endian, so it still
+has the paddles (bit 23 = `w2` bit 7, bits 24-26 = `w3` bits 0-2) and M (bit 30 = `w3` bit 6). Timestamping
+these packets shows how M and the left paddles really arrive. `08 02 07 01 01 01 14` goes back to normal.
+This is read from the code and has not been tried.
+
+### Cross-check with G9 Control
+
+[JRobertoMA/g9-control-center](https://github.com/JRobertoMA/g9-control-center) documents the vendor
+protocol ("GCM") from tests on real controllers. Its command list, frame format, lighting and macro
+packets match what the code shows here. Two of its observations are explained by the code:
+
+- "The DS5 mode value leads to Xbox": for mode value 8 with submode 1 the handler switches to mode 4 and
+  then falls through into the branch that switches to mode 6 (2025 `0x1e21530`-`0x1e2155c`).
+- "Ring byte 10 is ignored": it is stored only when the effect is rainbow, and used as the brightness in
+  that effect.
+
+Everything that app configures is stored by the second chip and executed by the main chip.
+
 ## Open points that need the hardware
 
 1. **Image integrity.** The file table holds a CRC16 of the plain `app.bin` (`0x494e` for 2025 0.48,
