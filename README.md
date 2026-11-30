@@ -1,5 +1,24 @@
 # Legion G9 firmware patches
 
+> **This is a fork targeting the Legion G9 2026 (`legion-g9-2026`, USB `3537:1136`)** — the device I
+> have. Its focus is different from upstream: reverse-engineering the firmware's **update / DFU-entry**
+> path and building patches on the **2026** base, rather than the 2025 lighting/paddle features. The
+> 2026 firmware is verified to share the same structure and the same ciphers as 2025, so the upstream
+> tooling and method below still apply.
+>
+> New work in this fork:
+> - [`handoff/README.md`](handoff/README.md) — setup, workflow, findings and next steps (start here).
+> - [`docs/dfu-entry-analysis.md`](docs/dfu-entry-analysis.md) — update/DFU entry, the recovered
+>   loader-zone cipher, 2026 verification, and an **untested** combo→update implant plan.
+> - [`docs/emulation-and-testing.md`](docs/emulation-and-testing.md) — emulator feasibility for
+>   pre-flash patch testing.
+> - [`tools/loader_decrypt.py`](tools/loader_decrypt.py) — decrypts the loader zone that `g9fw.py`
+>   leaves alone.
+>
+> Everything below this line is the upstream project by [enij90](https://github.com/enij90), kept as
+> reference and as the patching method. **Its patches and version table are for the 2025 G9** — do not
+> assume the prebuilt 2025 images flash on a 2026.
+
 Patches for the firmware of the **Lenovo Legion G9** controller (2025), the one that docks to the
 Legion Tab Gen 3 (Legion Y700 2025). There are two patches, and you can build an image with either
 one or with both:
