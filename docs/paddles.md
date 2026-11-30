@@ -18,7 +18,7 @@ Leave the paddles **unmapped** in the Legion app: a mapped paddle also sends the
 to. M no longer starts the controller's own remapping (M + paddle): it only reaches the system as a
 button. Paddle mappings can only be changed from the Legion app.
 
-**M does not register every press.** Measured on the tablet: about 7–8 presses out of 10 arrive, and
+**M did not register every press on the 2025 G9.** Measured on the tablet: about 7–8 presses out of 10 arrive, and
 every press is held for about 0.6–0.7 s in the report, however short it was (L4, for comparison, follows
 the finger and arrives every time). The report and evdev agree, so nothing is lost on the Linux side. M
 reaches the main chip in the button word of the UART packet from the second chip (see below), and from
@@ -102,28 +102,29 @@ I have not tested this outside Armada.
 
 ## How it works
 
-Addresses are in the decrypted image (`file offset = address - 0x1dfc000`).
+Addresses are in the decrypted 2026 0.10 image (`file offset = address - 0x1dfc000`); the 2025
+(0.48) addresses are in brackets. See [porting-2026.md](porting-2026.md) for how they were matched.
 
-- The button scan writes a 32-bit raw button word at RAM `0x6430`; the paddles are bits 23 (left
-  top), 24 (right top), 25 (left bottom) and 26 (right bottom), M is bit 30.
-- `FUN_01e1d292` copies it, runs the button mapper `FUN_01e1bb9a` and then the report builder
-  `FUN_01e1d064`. The mapper drops unmapped paddles and M, and the HID report (mode 7, `0x1e1d148`)
-  takes only the low 16 bits of the mapped word (`0x1e1d158 r0 = [r4+0]`, `0x1e1d15a h[sp+6] = r0`)
-  and the hat, stored in byte 5 at `0x1e1d21a` (`b[sp+5] = r0`, the only store of that byte).
+- The button scan writes a 32-bit raw button word at RAM `0x64b0` (`0x6430`, in both `base + 0x590`);
+  the paddles are bits 23 (left top), 24 (right top), 25 (left bottom) and 26 (right bottom), M is bit 30.
+- `FUN_01e1d322` (`FUN_01e1d292`) copies it, runs the button mapper and then the report builder
+  `FUN_01e1d0f4` (`FUN_01e1d064`). The mapper drops unmapped paddles and M, and the HID report (mode 7)
+  takes only the low 16 bits of the mapped word (`h[sp+6] = r0` at `0x1e1d1ea`, was `0x1e1d15a`) and the
+  hat, stored in byte 5 at `0x1e1d2aa` (`0x1e1d21a`, `b[sp+5] = r0`, the only store of that byte).
 - The patch replaces both stores with jumps to new code that reads the raw word again: bits 23 and 24
   go into bits 5 and 2 of the button word, bits 25, 26 and 30 into bits 4, 5 and 6 of the hat byte.
   Then it does the original store and jumps back. The hat value (low 4 bits) is untouched.
-- The new code lives in the right strip's static repaint block of the lighting task (`0x1e23960`),
-  which is redundant with the steady repaint that runs in the same tick; its first instruction now
-  skips to the end of the block. The per-LED patch uses the left one the same way, so both patches can
-  be built together.
-- The report descriptor is at `0x1e32423`; the patched part starts at `0x1e32458`.
-- The remap recording starts in the button scan `FUN_01e194dc` at `0x1e1a20a`: if M (bit 30 of the
-  debounced word at `0x5f80`) is pressed, it jumps to `0x1e1a412`, which starts `m_def_record` when a
+- The remap recording starts in the button scan at `0x1e1a1ea` (`0x1e1a20a`): if M (bit 30 of the
+  debounced word) is pressed, it jumps to `0x1e1a3f2` (`0x1e1a412`), which starts `m_def_record` when a
   paddle (mask `0x7800000`) is pressed too. The patch turns that jump into a goto to the next instruction.
-- M, like the left paddles, is not one of the GPIO pins the scan reads: it comes from the word at
-  `0x5fa4`, whose only store (`0x1e22742`) copies the button field of the type 2 packet
-  (`A5 0E 02 …`) from the second chip.
+- That makes the block at `0x1e1a3f2` unreachable: it is entered only from that jump, follows a return
+  and ends at the next function (`0x1e1a44a`). The new code (68 bytes) lives there. The 2025 patch used
+  the right strip's repaint block of the lighting task instead, which also holds the entry of another
+  mode (see [porting-2026.md](porting-2026.md)); the 2026 paddles patch does not touch the lighting code.
+- The report descriptor is at `0x1e324a0` (`0x1e32423`); the patched part starts at `0x1e324d5`.
+- M, like the left paddles, is not one of the GPIO pins the scan reads: on the 2025 G9 it comes from
+  the word the main chip receives from the second chip in the type 2 packet (`A5 0E 02 …`).
 
-I found the bits with two diagnostic builds that put bits 16–31 of the mapped word and of the raw word
-into the report, read on the tablet while pressing each paddle.
+The bits were found on the 2025 G9 with two diagnostic builds that put bits 16–31 of the mapped word and
+of the raw word into the report, read on the tablet while pressing each paddle. On the 2026 the remap
+code tests the same bits, but this has not been confirmed on the controller.

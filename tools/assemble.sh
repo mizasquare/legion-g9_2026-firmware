@@ -1,6 +1,7 @@
 #!/bin/bash
 # Rebuild patches/<name>/edits.txt from <name>.s with the Jieli pi32v2 toolchain (optional: edits.txt is
-# committed, so building a firmware does not need the toolchain).
+# committed, so building a firmware does not need the toolchain). The 2026 edits were made with
+# tools/pi32asm.py, which needs no toolchain; the toolchain may pick other encodings, so compare sizes.
 #   JL_TOOLCHAIN=~/jieli/pi32v2/bin tools/assemble.sh perled
 #   JL_TOOLCHAIN=~/jieli/pi32v2/bin tools/assemble.sh paddles
 set -euo pipefail

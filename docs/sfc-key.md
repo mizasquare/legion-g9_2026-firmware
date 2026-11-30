@@ -1,5 +1,8 @@
 # The SFC key of the G9 image
 
+The G9 2026 image (`legion-g9-2026` 0.10, 252 KiB) uses the same key and the same shifted index rule:
+the per-segment marker counts come out the same way as for 0.48.
+
 `ota.bin` (256 KiB) holds a loader zone (below `0x4000`) and the application zone, which the flash
 controller decrypts on the fly. The application zone is encrypted in 32-byte blocks: each block is
 XORed with a 16-bit LFSR stream (polynomial `0x1021`) seeded with `0x2496 ^ index`.
