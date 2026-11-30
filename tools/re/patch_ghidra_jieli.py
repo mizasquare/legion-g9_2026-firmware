@@ -19,6 +19,8 @@ dank0i/cyclone2 (firmware/README.md). Delete pi32v2.sla afterwards so Ghidra rec
    32-bit or 48-bit word, so that the disassembly does not stop at an unknown instruction.
 9. The short bit-test branch (0xe85X) tests one bit, it is not a mask test: bits 11-15 of the second
    word are the bit number, bit 9 selects jump-if-set. It is now `jbc` / `jbs rA, #bit, target`.
+10. The 16-bit `rA &= rB` and `rA = ~rB` were swapped (the opcode table has them swapped too): bit 3
+    clear is AND, bit 3 set is NOT. Seen in code such as `r6 &= r7; if (r6 != 1)` on two booleans.
 """
 import pathlib
 import sys
@@ -212,6 +214,14 @@ notpackedimm12: res is imm1623 & imm2427=2
     if (((regA >> imm2731) & 1) != 0)
         goto jaddr9e;
 }""")
+    path.write_text(s)
+
+    path = lang / "pi32v2_ins_logicops.sinc"
+    s = path.read_text()
+    s = replace_once(s, ":not regAl, regBl is group=0 & ins0712=0x33 & ins0303=0 & regAl & regBl",
+                     ":not regAl, regBl is group=0 & ins0712=0x33 & ins0303=1 & regAl & regBl")
+    s = replace_once(s, ":and regAl, regBl is group=0 & ins0712=0x33 & ins0303=1 & regAl & regBl",
+                     ":and regAl, regBl is group=0 & ins0712=0x33 & ins0303=0 & regAl & regBl")
     path.write_text(s)
 
     (lang / "pi32v2_ins_ifthenelse.sinc").write_text(if_blocks())
