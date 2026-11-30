@@ -17,6 +17,8 @@ dank0i/cyclone2 (firmware/README.md). Delete pi32v2.sla afterwards so Ghidra rec
    immediate, even ones a packed immediate; the module had several of them the other way round or missing.
 8. New constructors for byte load/store forms the module lacked, and a catch-all `unk7` for any other
    32-bit or 48-bit word, so that the disassembly does not stop at an unknown instruction.
+9. The short bit-test branch (0xe85X) tests one bit, it is not a mask test: bits 11-15 of the second
+   word are the bit number, bit 9 selects jump-if-set. It is now `jbc` / `jbs rA, #bit, target`.
 """
 import pathlib
 import sys
@@ -189,7 +191,27 @@ notpackedimm12: res is imm1623 & imm2427=2
     [ res = ((imm1623 << 24) | (imm1623 << 8))^0xffffffff; ]
     { imm:4 = res^0xffffffff; export imm;}""")
     s = replace_once(s, "define pcodeop TODO;", "define pcodeop TODO;\ndefine pcodeop unk7;")
+    s = replace_once(s, "    imm2531 = (9,15)\n", "    imm2531 = (9,15)\n    imm2525 = (9,9)\n")
     s += '\n@include "pi32v2_ins_extra.sinc"\n'
+    path.write_text(s)
+
+    path = lang / "pi32v2_ins_progflow.sinc"
+    s = path.read_text()
+    s = replace_once(s, """:jmnz regA, #imm2531, jaddr9e is group=7 & ins0412=0x85 & regA ; imm2531 & jaddr9e
+{
+    if ((regA & imm2531) != 0)
+        goto jaddr9e;
+}""", """:jbc regA, #imm2731, jaddr9e is group=7 & ins0412=0x85 & regA ; imm2525=0 & imm2731 & jaddr9e
+{
+    if (((regA >> imm2731) & 1) == 0)
+        goto jaddr9e;
+}
+
+:jbs regA, #imm2731, jaddr9e is group=7 & ins0412=0x85 & regA ; imm2525=1 & imm2731 & jaddr9e
+{
+    if (((regA >> imm2731) & 1) != 0)
+        goto jaddr9e;
+}""")
     path.write_text(s)
 
     (lang / "pi32v2_ins_ifthenelse.sinc").write_text(if_blocks())
