@@ -21,6 +21,8 @@ dank0i/cyclone2 (firmware/README.md). Delete pi32v2.sla afterwards so Ghidra rec
    word are the bit number, bit 9 selects jump-if-set. It is now `jbc` / `jbs rA, #bit, target`.
 10. The 16-bit `rA &= rB` and `rA = ~rB` were swapped (the opcode table has them swapped too): bit 3
     clear is AND, bit 3 set is NOT. Seen in code such as `r6 &= r7; if (r6 != 1)` on two booleans.
+11. Halfword indexed store with `<<1` (`h[rB+rC<<1] = rA`): the address was computed as (rB+rC)<<1.
+    Same for the word forms with `<<2`.
 """
 import pathlib
 import sys
@@ -158,6 +160,14 @@ def main():
 	local addr:4 = eregB + eregC;""", f"""{mnemonic} eregA, [eregB + eregC<<1] is group=7 & ins0011=0xdd8 ; eregA & eregB & eregC & imm1619={sel}
 {{
 	local addr:4 = eregB + (eregC << 1);""")
+    s = replace_once(s, """:sh eregA, [eregB + eregC] is group=7 & ins0011=0xdd8 ; eregA & eregB & eregC & imm1619=0x9
+{
+    addr:4 = eregB + eregC<<1;""", """:sh eregA, [eregB + eregC<<1] is group=7 & ins0011=0xdd8 ; eregA & eregB & eregC & imm1619=0x9
+{
+    addr:4 = eregB + (eregC << 1);""")
+    if s.count("    addr:4 = eregB + eregC<<2;") != 2:
+        sys.exit("expected two word indexed <<2 forms")
+    s = s.replace("    addr:4 = eregB + eregC<<2;", "    addr:4 = eregB + (eregC << 2);")
     s = replace_once(s, """:lb.s eregA, [eregB+#imm8] is group=7 & ins0011=0xe54 ; eregA & eregB & imm1619 & imm2427
 [ imm8 = (imm2427 << 4) | imm1619; ]
 {
