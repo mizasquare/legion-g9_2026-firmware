@@ -167,9 +167,51 @@ Combos with M (bit 30):
 M + D-pad left and M + D-pad right have no action in either image. M + D-pad up and down are taken by
 saturation. A single short press of M sends nothing to the host.
 
-Combos without M: HOME + D-pad up or down sends volume up or down (HID mode). HOME alone sends consumer
-AC Home as a 200 ms pulse and is removed from the gamepad report. SELECT + START 2 s cycles the USB mode
-7, 6, 4. HOME 5 s sleeps. SELECT + START + HOME 2 s starts stick calibration.
+Combos without M: HOME + D-pad up or down sends volume up or down (HID mode). SELECT + START 2 s cycles
+the USB mode 7, 6, 4. HOME 5 s sleeps. SELECT + START + HOME 2 s starts stick calibration. HOME itself is
+handled in the frame function, see below.
+
+### HOME in the gamepad report
+
+Read in the 2026 listing (`0x1e1dfc6`-`0x1e1e17e`). What the host sees depends on the submode set with
+vendor command `08 02`:
+
+- **Submode 1 (after power-on).** HOME pressed alone is held back for 150 ms, then reported as button 13.
+  HOME pressed together with another button is removed from the report. A double tap of HOME sends
+  consumer AC Home for about 200 ms instead, and HOME stays out of the gamepad report while it is held.
+- **Submode 3 (the official app sets it when it connects).** HOME is removed from the gamepad report
+  (`0x1e1e164`) and goes to the app in `43` packets. It is let through only while it has been held for
+  1.5 to 3 s (`0x1e1cfe4`-`0x1e1d02e`). This matches what G9 Control measured: a tap sends nothing, a hold
+  of about 1.7 s sends the button.
+
+### The M gate on the gamepad report
+
+While M is in the pressed word, and for 200 ms after it leaves, the frame function sends **no gamepad
+report at all**, unless bit 15 of the button word is set (the PS-mode touchpad click that M double tap
+makes):
+
+```
+2026                                         2025
+0x1e1d364  r0 = b[0x6003]                    0x1e1d2fe
+0x1e1d368  if (bit 6 set) goto set flag      (bit 6 of the top byte = M)
+           ... flag 0x619c = 0 once 201 ms have passed since M was last seen
+0x1e1d386  flag 0x619c = 1, time stamp
+...
+0x1e1e110  if (flag 0x619c) {                0x1e1e044
+0x1e1e11a      r0 = h[sp+4] (s)              low half of the button word
+0x1e1e11e      ifs (r0 > -1) goto return     no report unless bit 15 is set
+           }
+```
+
+So the host keeps seeing the last report from before M went down. Consumer reports are not gated.
+
+This explains the upstream note on the 2025 paddles patch that "M does not register every press" and
+that every press looks 0.6 to 0.7 s long: the patch copies the raw M bit into the report, but the report
+only goes out in the short window between the raw bit and the pressed word, and the release is seen only
+when the gate opens again. It is this chip, not the second one. It also means that a patch which reports
+something only while M is held (such as "M + D-pad up = button 19") will not reach the host unless the
+gate is removed. The flag has no other reader, so making the branch at `0x1e1d368` never taken removes
+it.
 
 (The M double-tap block, the M + D-pad saturation block, the HOME + D-pad block and the consumer sender
 were checked in the listing. The rest is analyst report, with the bit tests re-read after the disassembler
@@ -331,8 +373,8 @@ Consequences:
 - The block layout differs between the models (size, macro record size, offsets after the macro table). A
   2025 image on 2026 hardware would read and write the wrong layout. Do not cross-flash.
 - M, the D-pad and the left paddles arrive in the same `02` packet, so a combo of M and a D-pad direction
-  has no skew between the two halves. What the second chip does to M before sending it (the upstream
-  author saw M arrive stretched and sometimes lost on 2025) cannot be read from here.
+  has no skew between the two halves. The stretched and lost M presses the upstream author saw on 2025
+  come from the main chip (see "The M gate on the gamepad report").
 
 Not known: the chip type, its packet rate, its own debounce, whether it can be updated at all.
 For comparison, the G9 Pro package has `main.bin` and `dsp.bin` and the G7 package has three images, so
@@ -370,12 +412,14 @@ Everything that app configures is stored by the second chip and executed by the 
 
 1. **Image integrity.** The file table holds a CRC16 of the plain `app.bin` (`0x494e` for 2025 0.48,
    `0xd806` for 2026 0.10, both match). `g9fw.py` does not update it, and the 2025 controller runs patched
-   images anyway. Whether the 2026 loader, which is a different build with a DFU mode, also ignores it is
-   unknown. A build tool for 2026 should rewrite the CRC and the header CRC so the question does not arise.
-2. **Recovery.** The 2026 loader config names a USB DFU identity `3537:2003`. How it is entered and whether
-   it accepts an image when the app does not start has not been looked at.
-3. **Second chip.** Its firmware version, its own debounce and whether the "M arrives stretched and
-   sometimes lost" behaviour seen on 2025 also exists on 2026.
+   images anyway. The 2026 loader was since disassembled ([pc-flasher-notes.md](pc-flasher-notes.md)): its
+   boot decision checks header CRCs only, not the data CRC. Still to be seen on the device.
+2. **Recovery.** Answered in [dfu-entry-analysis.md](dfu-entry-analysis.md) and
+   [pc-flasher-notes.md](pc-flasher-notes.md): DFU (`3537:2003`) is entered by vendor command `03 01` from
+   a running app, or by the loader when the app header is invalid. An app that starts and then hangs does
+   not fall back to DFU.
+3. **Second chip.** Its firmware version and its own debounce. The stretched and lost M presses seen on
+   2025 are explained by the M gate above and need no second-chip cause.
 4. **Legion app.** Whether the 2026 controller accepts a local zip with a higher version number the way
    the 2025 one does.
 
