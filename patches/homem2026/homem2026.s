@@ -81,6 +81,23 @@
 /* @0x1e1a07a. Stock: if (long[] != M|L2) goto ML2_NO, else toggle L2 quick trigger.             */
 	goto ML2_NO
 
+	.set HUE_NO,     0x1e1dbc2	/* glue: continuation after the M + right stick hue block */
+
+	.section .m9,"ax"
+/* @0x1e1d368 (glue). Stock: if (pressed[] & M) goto set b[r14+636] = 1 (+ timestamp); the flag   */
+/* stays set until ~200 after M is released, and while it is set 0x1e1e110 returns before the    */
+/* report builder unless bit 15 (mode-4 BTN16) is set: the gamepad report is frozen while M is   */
+/* held. That also swallowed button 19 (M + d-pad Up, built inside the builder). Now the flag is  */
+/* never set (its only reader is 0x1e1e114), so gamepad reports keep flowing while M is held.     */
+	nop
+	nop
+
+	.section .m10,"ax"
+/* @0x1e1da8e (glue). Stock: if (!(pressed[] & M)) goto HUE_NO, else M + right stick past +-18000 */
+/* sets the LED hue (LED modes 0/1). Reached from both paths after .m1, so it was still live.    */
+/* Now always skipped (same displacement as the stock branch).                                   */
+	goto HUE_NO
+
 /* ---------------- M + d-pad navigation ---------------- */
 
 	.section .nav,"ax"

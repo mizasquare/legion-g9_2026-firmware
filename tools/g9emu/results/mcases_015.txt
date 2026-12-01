@@ -1,0 +1,62 @@
+INJECT: booted idle state reached, running glue cases
+CASE idle           mode=7 raw=00000000 calls=1 -> 2 sends | sites 
+     send(h=62e4, len=4) = [a5 04 fa a3]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE A              mode=7 raw=00000001 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 01 02 ff 00]
+CASE dpadLeft       mode=7 raw=00040000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 06 00 02 ff 00]
+CASE Home           mode=7 raw=00001000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 12 ff 00]
+CASE Home+A         mode=7 raw=00001001 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 01 12 ff 00]
+CASE Home+Up        mode=7 raw=00011000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 00 00 12 ff 00]
+CASE M              mode=7 raw=40000000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+Left         mode=7 raw=40040000 calls=3 -> 5 sends | sites 
+     send(h=62f0, len=3) = [03 10 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+     send(h=62f0, len=3) = [03 00 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+Down         mode=7 raw=40020000 calls=3 -> 5 sends | sites 
+     send(h=62f0, len=3) = [03 08 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+     send(h=62f0, len=3) = [03 00 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+Right        mode=7 raw=40080000 calls=3 -> 5 sends | sites 
+     send(h=62f0, len=3) = [03 20 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+     send(h=62f0, len=3) = [03 00 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+Up           mode=7 raw=40010000 calls=2 -> 2 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 4f 00 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+Up+Left      mode=7 raw=40050000 calls=2 -> 2 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+A            mode=7 raw=40000001 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 01 02 ff 00]
+CASE paddle1        mode=7 raw=00800000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 20 02 ff 00]
+CASE paddle2        mode=7 raw=01000000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 04 02 ff 00]
+CASE paddle3        mode=7 raw=02000000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 1f 00 02 ff 00]
+CASE paddle4        mode=7 raw=04000000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 2f 00 02 ff 00]
+CASE allPaddles     mode=7 raw=07800000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 3f 24 02 ff 00]
+CASE idle/m11       mode=11 raw=00000000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=37) = [43 a1 c8 00 02 00 00 80 00 80 00 80 00 80 00 00]
+CASE Left/m11       mode=11 raw=00040000 calls=1 -> 0 sends | sites 
+CASE Up/m11         mode=11 raw=00010000 calls=1 -> 0 sends | sites 
+CASE M+Left/m11     mode=11 raw=40040000 calls=2 -> 2 sends | sites 
+     send(h=62f0, len=3) = [03 10 00]
+     send(h=62f0, len=3) = [03 00 00]
+CASE Home/m11       mode=11 raw=00001000 calls=3 -> 0 sends | sites 
+CASE M+Left/m4      mode=4 raw=40040000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=64) = [01 80 7f 80 7f 00 ff 01 06 08 00 00 01 00 42 f4]

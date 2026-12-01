@@ -42,6 +42,15 @@ RESULTS (2026-12-01, results/)
     M-combo branches were not reached (they need more state than this harness sets), so .h1/.m2-.m8 are
     still verified only statically. .vol (0x1e19b38) executes in both runs.
 
+M GATE (added 2026-12-01 after an external review; mcases.sh, results/mcases_*.txt)
+  cases.sh sets only the RAW word 0x64b0; the key handler's pressed word 0x6000 stays 0, so the stock
+  M gate (glue 0x1e1d364 sets b[0x5f20+636] while M is held; 0x1e1e110 then skips the report builder)
+  never closed and the "M+Up -> button 19" result above was not meaningful for hardware. mcases.sh
+  re-pokes 0x6000 = M before every call: 0.14 sends no gamepad report in any case (only nav consumer
+  sends), 0.15 (.m9) sends all of them and M+Up as hat 0x4f. 0.15 boot: UART output identical to 0.14,
+  no exceptions; plain cases.sh output identical to 0.14 (results/cases_015.txt, log_015.txt).
+  .m10 (M + right stick hue) is verified statically only.
+
 NEGATIVE TESTS (mutants.sh; mutate.py + verdict.py, results/mutants/verdict.txt)
   13 deliberately broken copies of 0.14, each compared with the unbroken 0.14 baseline (boot log, idle RAM
   image, glue cases with an ABI check that r4-r14/sp survive the call). The baseline passes all 24 cases.

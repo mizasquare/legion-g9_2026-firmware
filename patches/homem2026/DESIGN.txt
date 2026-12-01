@@ -1,8 +1,10 @@
 Home/M patch — 2026 (legion-g9-2026 0.10)   STATUS: final candidate built (with paddles2026) as
-legion-g9-2026_firmware_0.14.zip + statically verified, NOT flashed
-  zip sha256    81e1cba923348144d38dda5705b0fa5d903efccc0b22216954e93d821a4f6df2
-  ota.bin sha256 ddc96d641bcd66fa5815cec88c7ed3416375bbe49ac6ce9f1882561a1bb00e91
-  294 plaintext bytes changed vs stock 0.10; loader zone unchanged.
+legion-g9-2026_firmware_0.15.zip + statically verified + emulated, NOT flashed
+  zip sha256    134759e371bfdcce9489468a61b3526ecdc6771bd7a3d7bbad7b22ae701b6870
+  ota.bin sha256 e071ab9cc8a5095252693fa5949b868838606627de5d5e1a5f6ce2ca6b64d652
+  301 plaintext bytes changed vs stock 0.10; loader zone unchanged.
+  (0.14 = the same without .m9/.m10, ota.bin ddc96d64...; superseded: M + d-pad Up never reached the
+   host and M + right stick still changed the LED colour, see .m9/.m10.)
 USER SPEC (decided): Home = plain gamepad button (BTN13) always; all stock M functions removed except
 M double-press screenshot; M + d-pad Left/Down/Right = Android Back/Home/Recent; M + d-pad Up = HID
 button 19 (Steam Quick Access); paddles = independent buttons (paddles2026).
@@ -29,6 +31,11 @@ STOCK BEHAVIOUR FOUND
     active via b[+576]); Select+Start+Home long; R1+Home within 2-3 s of boot (special USB mode 15).
   M (all stock M functions):
     glue 0x1e1d926   M + left stick = LED mode/colour, M + d-pad Up/Down = LED brightness 25..100
+    glue 0x1e1da8a   M + right stick past +-18000 = LED hue (LED modes 0/1); separate M test after
+                     the 0x1e1d926 block, reached from both its paths (missed in 0.14)
+    glue 0x1e1d364   M held (+ ~200 after release) -> b[0x5f20+636] = 1; 0x1e1e110 then returns before
+                     the report builder unless bit 15 is set: gamepad reports frozen while M is held
+                     (missed in 0.14; the emulator never set the pressed word 0x6000)
     0x1e19d34        M + A/B/X/Y/L1/R1/R2/L2 = turbo toggle on release
     0x1e19ce4        M + Home long = clear all turbo
     0x1e19e50        M + A long = toggle a profile setting (+ white Legion-button blink)
@@ -51,6 +58,11 @@ PATCH CONTENTS (homem2026.s / .ld -> edits.txt)
   .m8   0x1e1a07a  goto 0x1e1a0e0            M+L2 long never matches
         (m3..m8 are the stock conditional branches made unconditional: same displacement, same
          "not matched" target; the matched bodies become dead code)
+  .m9   0x1e1d368  nop nop                   M-gate flag b[+636] never set (only reader 0x1e1e114): gamepad
+                                             reports keep flowing while M is held, so button 19 reaches the
+                                             host; M + other buttons / sticks are now reported normally
+  .m10  0x1e1da8e  goto 0x1e1dbc2            M + right stick hue never runs (stock "not M" target, same
+                                             displacement)
   .nav  0x1e1e03c  118 bytes in the 192-byte stock Home double-tap block (its only entry is the
         code right before it; verified). In USB modes 7/11: if M held, d-pad Left/Down/Right ->
         consumer AC Back / AC Home / Recent apps (exact bit match, diagonals ignored), and the d-pad
@@ -83,7 +95,9 @@ HOME "PURE GAMEPAD" (user chose this; in 0.14)
 BUTTON 19 = M + d-pad Up (user chose this; lives in paddles2026 hk, 0x1e1a426..0x1e1a435)
   hk reads the live RAW word 0x64b0: if d-pad nibble (bits 16-19) == 1 (Up only), button 19 = M bit.
   M alone is no longer reported. Because .nav hides the d-pad while M is held (modes 7/11), M + Up
-  reaches the host as button 19 only. (In a paddles-only build without homem2026, M + Up would also
+  reaches the host as button 19 only. This needs .m9: without it the stock M gate stops every gamepad
+  report while M is held (0.14). Emulator (tools/g9emu/mcases.sh, pressed word forced to M): 0.14 sends
+  no gamepad report in any case, 0.15 sends M + Up as hat byte 0x4f (button 19). (In a paddles-only build without homem2026, M + Up would also
   send d-pad Up.)
   Verified in 0.14: `r2 = uextra(r1, p:16, l:4); if (r2 != 1) goto hk_out; r2 = uextra(r1, p:30, l:1);
   r0 <= insert(r2, p:6, l:1)`, exit goto -> 0x1e1d2ae; pd+hk = 76 of the 88 dead bytes.

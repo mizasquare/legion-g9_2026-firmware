@@ -48,7 +48,8 @@ LOADER_SHA256 = '215df937f172ce2305e57811779bb13bfc17f9ed0c2a98127dfb1aa3f41a29f
 APP_HEAD = bytes.fromhex('bf0e969a2307cd7a27213c5f3da29a174f2cc80ec317aff577198784ae94d7af')
 KNOWN_IMAGES = {
     '3b3f0b6ebd3a54af29b8454487606046439f157430dc3fd9da4e8d188651957d': 'official 0.10 (stock)',
-    'ddc96d641bcd66fa5815cec88c7ed3416375bbe49ac6ce9f1882561a1bb00e91': '0.14 (paddles2026 + homem2026)',
+    'ddc96d641bcd66fa5815cec88c7ed3416375bbe49ac6ce9f1882561a1bb00e91': '0.14 (paddles2026 + homem2026, superseded)',
+    'e071ab9cc8a5095252693fa5949b868838606627de5d5e1a5f6ce2ca6b64d652': '0.15 (paddles2026 + homem2026 incl. m9/m10)',
 }
 
 

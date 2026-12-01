@@ -11,6 +11,8 @@ SECTIONS {
   .m6    0x1e19ef0 : { *(.m6) }
   .m7    0x1e19fe2 : { *(.m7) }
   .m8    0x1e1a07a : { *(.m8) }
+  .m9    0x1e1d368 : { *(.m9) }
+  .m10   0x1e1da8e : { *(.m10) }
   .nav   0x1e1e03c : { *(.nav) }
   .cdesc 0x1e324eb : { *(.cdesc) }
 }
