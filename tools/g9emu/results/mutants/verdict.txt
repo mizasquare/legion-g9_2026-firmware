@@ -1,0 +1,16 @@
+mutant             expected                     detected  how
+boot_undef         boot fault                   YES       boot: FAULT after 16710 steps: unsupported instruction 0xffff at PC 0x01e07122
+boot_wrongcall     boot fault/divergence        YES       idle RAM differs: 9 bytes, first at 0x4
+nav_selfloop       glue never returns           YES       case idle: CASE idle           mode=7 raw=00000000 calls=1 -> FAULT glue did not return within 2M steps (pc=1e1e03c)
+nav_undef          fault on M+Left/Down/Right   YES       case M+Left: CASE M+Left         mode=7 raw=40040000 calls=3 -> FAULT unsupported instruction 0xffff at PC 0x01e1e07c
+nav_wrongbit       M+Left sends 03 08           YES       case M+Left: send(h=62f0, len=3) = [03 08 00]
+nav_stackclobber   ABI violation (saved r4)     YES       case M+Left: CASE M+Left         mode=7 raw=40040000 calls=3 -> FAULT ABI violation: r4 4040404->4040400
+nav_badret         fault/divergence             YES       case idle: CASE idle           mode=7 raw=00000000 calls=1 -> FAULT unsupported instruction 0x02ee at PC 0x01e1e0fe
+pd_rawaddr         paddles 1/2 missing          YES       case paddle1: send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+pd_wrongret        divergence/fault             no        
+hk_noret           fault/divergence             YES       boot log differs at UART line 206; case idle: CASE idle           mode=7 raw=00000000 calls=1 -> FAULT at PC 0x01e1a444: read 4 bytes at 0x151515f5: unaligned a
+vol_badtarget      divergence/fault             YES       boot: FAULT after 2503742 steps: at PC 0x01e19c0c: read 2 bytes at 0x00000001: unaligned access
+m5_badtarget       NOT reached by harness       no        
+desc_corrupt       NOT visible (no USB host)    no        
+
+undetected: pd_wrongret, m5_badtarget, desc_corrupt

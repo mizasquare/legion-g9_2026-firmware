@@ -1,0 +1,14 @@
+# key handler cases: name mode raw-sequence (hex*calls), one key-handler call per step, ms clock +10 per call
+idle         7 0*20
+M+Select     7 40000400*20,0*20
+M+Start      7 40000800*20,0*20
+M+R2long     7 40000100*300,0*20
+M+L2long     7 40000200*300,0*20
+M+Along      7 40000001*300,0*20
+M+HomeLong   7 40001000*300,0*20
+M+Aturbo     7 40000001*10,40000000*5,0*20
+HomeDouble   7 1000*5,0*5,1000*5,0*30
+Home+Up      7 11000*50,0*20
+Home+Down    7 21000*50,0*20
+M+Left       7 40040000*20,0*20
+paddle+M     7 40800000*20,0*20

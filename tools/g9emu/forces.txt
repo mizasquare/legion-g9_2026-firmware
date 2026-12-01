@@ -1,0 +1,7 @@
+# ADDR:AND:OR   forced bits on SFR reads (polling "done" bits); AND=7fffffff = toggle OR bits per read
+1e0400:ffffffff:8000
+101000:ffffffff:20
+1e2000:ffffffff:8000
+101044:7fffffff:1
+1e3600:ffffffff:80
+1e1c00:ffffffff:8000

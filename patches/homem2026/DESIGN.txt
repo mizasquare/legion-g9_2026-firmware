@@ -1,0 +1,92 @@
+Home/M patch — 2026 (legion-g9-2026 0.10)   STATUS: final candidate built (with paddles2026) as
+legion-g9-2026_firmware_0.14.zip + statically verified, NOT flashed
+  zip sha256    81e1cba923348144d38dda5705b0fa5d903efccc0b22216954e93d821a4f6df2
+  ota.bin sha256 ddc96d641bcd66fa5815cec88c7ed3416375bbe49ac6ce9f1882561a1bb00e91
+  294 plaintext bytes changed vs stock 0.10; loader zone unchanged.
+USER SPEC (decided): Home = plain gamepad button (BTN13) always; all stock M functions removed except
+M double-press screenshot; M + d-pad Left/Down/Right = Android Back/Home/Recent; M + d-pad Up = HID
+button 19 (Steam Quick Access); paddles = independent buttons (paddles2026).
+Applies on top of patches/paddles2026 (no overlapping bytes). Addresses are vaddr; file = vaddr - 0x1dfc000.
+
+RAW BUTTON WORD (glue copy at [sp+4], key-handler masks [0x5f20+224 pressed / 232 long / 236 / 252 double])
+  A0 B1 X3 Y4 L1=6 R1=7 R2=8 L2=9 Select10 Start11 Home12 L3=13 R3=14 (15 = HID button 16)
+  d-pad: Up16 Down17 Left18 Right19 (individual bits; the mapper/report builder fold them into the hat)
+  paddles 23-26, M 30.  HID report ID 1 buttons 1-16 = mapped-word bits 0-15 (identity by default).
+
+CONSUMER REPORT ID 3 (if0 collection 2), after .cdesc:
+  bit0 Vol-  bit1 Vol+  bit2 Power  bit3 AC Home (0x223)  bit4 AC Back (0x224)  bit5 0x29F  bits6-7 pad
+  0x29F = AC Desktop Show All Windows -> Linux KEY_SCALE(120) -> Android RECENT_APPS
+  (AOSP Generic.kl also has `key usage 0x0c029F RECENT_APPS`). Stock sends kept as-is:
+  03 01 Vol-, 03 02 Vol+, 03 05 Vol-+Power (= Android screenshot chord), 03 08 AC Home, 03 00 release.
+
+STOCK BEHAVIOUR FOUND
+  Home (glue 0x1e1d322):
+    - 150 ms hold-back: if Home is the ONLY button, its bit is cleared for the first 150 ms (0x1e1dfd4).
+    - Home + other buttons: Home bit cleared from the report (0x1e1e002..0x1e1e03a); always in state 2.
+    - double tap (key handler sets b[0x5f20+46] at 0x1e19b34) -> glue sends AC Home for ~200 ms and
+      hides Home (0x1e1e03c..0x1e1e0fb, 0x1e1e0fc). Modes 7/11 only.
+  Home combos (key handler): Home+Up = Vol+, Home+Down = Vol- (mode 7; gamepad reports frozen while
+    active via b[+576]); Select+Start+Home long; R1+Home within 2-3 s of boot (special USB mode 15).
+  M (all stock M functions):
+    glue 0x1e1d926   M + left stick = LED mode/colour, M + d-pad Up/Down = LED brightness 25..100
+    0x1e19d34        M + A/B/X/Y/L1/R1/R2/L2 = turbo toggle on release
+    0x1e19ce4        M + Home long = clear all turbo
+    0x1e19e50        M + A long = toggle a profile setting (+ white Legion-button blink)
+    0x1e19ec6/ef0    M + Select / M + Start = vibration strength -1 / +1 (m_motor_strengh_idx)
+    0x1e19fe2/1a07a  M + R2 long / M + L2 long = R2 / L2 quick trigger toggle
+    0x1e1a1ea        M + paddle = macro record (removed by paddles2026 .mrec)
+    glue 0x1e1de2c   M double-press + hold = screenshot (03 05) in mode 7, BTN16 in mode 4   <- KEPT
+    LED 0x1e23710    M alone = Legion button shows a special colour (cosmetic)               <- kept
+    (2026 has no M+d-pad Left/Right or Down-for-anything-else: free for navigation)
+
+PATCH CONTENTS (homem2026.s / .ld -> edits.txt)
+  .h1   0x1e19b32  r1 = 1 -> r1 = 0          double-tap flag never set: no AC Home, Home never hidden by it
+  .m1   0x1e1d926  nop nop                   M LED-adjust entry never taken
+  .m2   0x1e19d34  nop nop                   M turbo recording never taken (app turbo still works)
+  .m3   0x1e19ce4  goto 0x1e19d10            M+Home long never matches
+  .m4   0x1e19e50  goto 0x1e19ea8            M+A long never matches
+  .m5   0x1e19ec6  goto 0x1e19eea            M+Select never matches
+  .m6   0x1e19ef0  goto 0x1e19fc0            M+Start never matches
+  .m7   0x1e19fe2  goto 0x1e1a054            M+R2 long never matches
+  .m8   0x1e1a07a  goto 0x1e1a0e0            M+L2 long never matches
+        (m3..m8 are the stock conditional branches made unconditional: same displacement, same
+         "not matched" target; the matched bodies become dead code)
+  .nav  0x1e1e03c  118 bytes in the 192-byte stock Home double-tap block (its only entry is the
+        code right before it; verified). In USB modes 7/11: if M held, d-pad Left/Down/Right ->
+        consumer AC Back / AC Home / Recent apps (exact bit match, diagonals ignored), and the d-pad
+        is removed from the gamepad report while M is held. Sends 03 <bits> 00 through the stock send
+        function 0x1e180c8 only when the bits change (state in b[0x5f20+56], the stock toggle byte),
+        sets h[0x5f20+984] = 3 (mode 7) / 5 like the stock block, returns to 0x1e1e0fc.
+        Bytes 0x1e1e0b2..0x1e1e0fb keep stale stock code and are unreachable.
+  .cdesc 0x1e324eb 52 bytes: triggers item + consumer collection. Adds AC Back + 0x29F; dropped three
+        redundant items (triggers' Logical Min 0, consumer's Logical Min 0, padding's Report Size 1;
+        all already in effect) so the 127-byte report descriptor keeps its length.
+
+VERIFIED (static, on legion-g9-2026_firmware_0.13.zip = stock + paddles2026 + homem2026)
+  - loader zone unchanged; 277 plaintext bytes changed, only at the patch sites
+  - every site re-disassembled: gotos land on the stock "not matched" targets, nav branches and the
+    call resolve (call -> 0x1e180c8, exit -> 0x1e1e0fc), H1 stores 0
+  - b[0x5f20+56] is only touched by the nav code (+ the unreachable stale bytes)
+  - hid-tools parses the patched descriptor: report 1 = 10 bytes, report 3 = 2 bytes;
+    03 08 = AC Home, 03 10 = AC Back, 03 20 = 0x29F, 03 05 = Vol- + Power (screenshot) unchanged
+
+HOME "PURE GAMEPAD" (user chose this; in 0.14)
+  .h2  0x1e1dfd4  6-byte branch -> goto 0x1e1dff8 (c0 ea 10 00; 2 leftover bytes unreachable):
+                  no 150 ms hold-back, short Home taps report BTN13
+  .h3  0x1e1e036  `if (r5 != 0) goto 2` -> `goto 2` (04 81): Home stays in the report when pressed
+                  with other buttons, so Steam Guide chords work (state-2 stripping kept)
+  .vol 0x1e19b38  `if (mode != 7) goto 206` -> goto 0x1e19c0a (c0 ea 67 00): no Home+Up/Down volume,
+                  no gamepad-report freeze (b[+576] stays 0). Volume only from the phone / headset.
+  Still stock: Select+Start+Home long and R1+Home in the first 2-3 s after boot (rare, firmware-side
+  functions; Home is now also reported to the host while doing them).
+
+BUTTON 19 = M + d-pad Up (user chose this; lives in paddles2026 hk, 0x1e1a426..0x1e1a435)
+  hk reads the live RAW word 0x64b0: if d-pad nibble (bits 16-19) == 1 (Up only), button 19 = M bit.
+  M alone is no longer reported. Because .nav hides the d-pad while M is held (modes 7/11), M + Up
+  reaches the host as button 19 only. (In a paddles-only build without homem2026, M + Up would also
+  send d-pad Up.)
+  Verified in 0.14: `r2 = uextra(r1, p:16, l:4); if (r2 != 1) goto hk_out; r2 = uextra(r1, p:30, l:1);
+  r0 <= insert(r2, p:6, l:1)`, exit goto -> 0x1e1d2ae; pd+hk = 76 of the 88 dead bytes.
+
+NOT VERIFIED (device only): actual Android behaviour of Back/Home/Recent, that the d-pad hiding feels
+right, screenshot still works, nothing in the input path regresses. Flash = only brick-risk step.

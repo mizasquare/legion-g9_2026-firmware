@@ -1,0 +1,60 @@
+Paddles patch — 2026 port (legion-g9-2026 0.10)   STATUS: built + statically verified, NOT flashed
+Goal: 4 back paddles report as independent HID buttons (DroidDeck/Steam picks them up);
+M no longer starts remap/macro recording. Port of patches/paddles/ (2025, 0.48).
+Addresses are vaddr in the decrypted image; file offset = vaddr - 0x1dfc000.
+
+FINAL DESIGN (all verified against the 2026 image)
+  .pb   @0x1e1d1ea  goto pd   (displaces h[sp+6]=r0, byte-identical to 2025) ; BTN_RET 0x1e1d1ee
+  .ph   @0x1e1d2aa  goto hk   (displaces b[sp+5]=r0, byte-identical to 2025) ; HAT_RET 0x1e1d2ae
+  .mrec @0x1e1a1ea  goto 0x1e1a1f0 (the 6-byte "if M goto remap-record"; 2 leftover bytes unreachable)
+  .desc @0x1e324d5  22 bytes, same as 2025 (4 padding bits -> HID buttons 17-20; report stays 10 bytes)
+  .pcave@0x1e1a3f2  pd (30B) + hk (46B) = 76B, in an 88-byte dead block (see CAVE)
+                    hk (updated): button 19 = M + d-pad exactly Up (not M alone); see
+                    patches/homem2026/DESIGN.txt. The 0.12 numbers below are for the older hk.
+  RAW word = 0x64b0 : paddles bits 23-26 (mask 0x7800000 present in 2026), M bit 30.
+    Cross-check: 2025 glue r14=0x5ea0, r14+1424=0x6430 (author's documented RAW);
+                 2026 glue r14=0x5f20, r14+1424=0x64b0. Same code/offset, global struct moved +0x80.
+
+CAVE — why 0x1e1a3f2
+  The 4-byte hook goto (c0/ff ea imm16, signed) reaches only +/-65534 bytes, so the cave must lie in
+  [0x1e0d32c, 0x1e2d2a8]. That window has NO free padding (no 0xff runs; 0x00/0x79-7f runs are
+  data tables).
+  2025's cave (the LED right "static repaint" block) is NOT usable in 2026: GameSir refactored the
+  LED task (entry 0x1e222c0). 2025 had a 412-byte per-strip mode switch (static/breathing/rainbow/off)
+  that was redundant with the steady path; 2026 shrank it to static(0)/off(3) only (right 0x1e23748,
+  ~96B; left 0x1e237a8, ~198B) and moved animations to the per-channel loop (which skips mode 0).
+  So in 2026 the static block is the ONLY painter of a static-mode strip -> not safe to clobber.
+  (Side note: in 2025 the patched block still received tbh cases 1/2 (breathing/rainbow) for the
+  right strip — the 2025 paddles image may misbehave if the right grip is set to breathing.)
+  Chosen cave: the M+paddle remap-record block 0x1e1a3f2..0x1e1a449 (88 bytes). Verified:
+    - only ONE branch from outside targets it: 0x1e1a1ea (neutralized by .mrec)
+    - no tbb/tbh jump-table entry and no 32-bit pointer anywhere in the image targets it
+    - all its own exits go to 0x1e1a1f0; preceded by a function return, followed by a prologue
+  -> dead code once .mrec is applied, and removing M+paddle recording is part of the spec anyway.
+
+FILES
+  paddles2026.s / paddles2026.ld  -> tools/assemble.sh paddles2026 -> edits.txt
+  edits.txt:
+    211ea:ffea02e9
+    212aa:ffeab1e8
+    364d5:05091911291425017501950481021901291095108102
+    1e3f2:<68 bytes pd+hk>
+    1e1ea:c0ea0100
+
+BUILD (tools/g9fw2026.py build legion-g9-2026_firmware_0.10.zip 0.12 patches/paddles2026/edits.txt)
+  -> legion-g9-2026_firmware_0.12.zip, ota.bin sha256
+     18f87b963d35c2c22b5ae06e92843ab0bad60ca2c3dc03ed818d1f75f7ccd78a
+  Verified on the built image: loader zone unchanged; exactly 96 plaintext bytes changed in the 5 spans
+  above; re-disassembly decodes pb->0x1e1a3f2, ph->0x1e1a410, mrec->0x1e1a1f0, RAW load 0x64b0,
+  pd->0x1e1d1ee, hk->0x1e1d2ae; descriptor parses to sticks/hat/btn17-20/btn1-16/triggers = 10 bytes.
+
+NOT VERIFIED (needs the device)
+  Runtime behaviour: that 0x64b0 holds live paddle/M bits at report-build time, that Android/Steam
+  see buttons 3/6/17/18/19, and that nothing else in the input path regresses.
+  Flashing is the only brick-risk step (untested image, sole device). Recovery if it boot-loops =
+  MaskROM USB-key rig (FTDI/RP2040); if it boots, re-flash the stock 0.11 repackage via the Legion app.
+
+FUTURE REUSE
+  The same "dead code we create" trick gives room for the M-remap patch: the M+key combo bodies in the
+  key handler (masks 0x40000001/100/200/400/1000 near 0x1e19cdc..0x1e1a072) become dead once their
+  tests are neutralized, and they sit in the same goto window.

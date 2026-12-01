@@ -1,0 +1,26 @@
+# name mode raw-sequence (hex*calls)   RAW: A0 B1 X3 Y4 L1=6 R1=7 R2=8 L2=9 Sel10 Start11 Home12 L3=13 R3=14
+#                                       d-pad Up16 Down17 Left18 Right19, paddles 23-26, M 30
+idle         7 00000000
+A            7 00000001
+dpadLeft     7 00040000
+Home         7 00001000
+Home+A       7 00001001
+Home+Up      7 00011000
+M            7 40000000
+M+Left       7 40040000*2,0
+M+Down       7 40020000*2,0
+M+Right      7 40080000*2,0
+M+Up         7 40010000,0
+M+Up+Left    7 40050000,0
+M+A          7 40000001
+paddle1      7 00800000
+paddle2      7 01000000
+paddle3      7 02000000
+paddle4      7 04000000
+allPaddles   7 07800000
+idle/m11    11 00000000
+Left/m11    11 00040000
+Up/m11      11 00010000
+M+Left/m11  11 40040000,0
+Home/m11    11 00001000,0,00001000
+M+Left/m4    4 40040000
