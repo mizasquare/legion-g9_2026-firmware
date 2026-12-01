@@ -8,7 +8,7 @@ No firmware is stored in this repo. The build tool downloads the official Lenovo
 hash, and applies only our patch bytes on top of it.
 
 > **Status: built, statically verified, and emulator-tested — but not yet flashed to a physical pad.**
-> The final image is `legion-g9-2026_firmware_0.14.zip`. Flashing is the only step that can brick the
+> The final image is `legion-g9-2026_firmware_0.15.zip`. Flashing is the only step that can brick the
 > device; read [docs/recovery.md](docs/recovery.md) and keep a recovery rig ready before you flash.
 > **Only for the G9 2026** (`3537:1136`): do not flash it on a 2025 G9 or a G9 Wuji.
 
@@ -36,6 +36,7 @@ the controller's macro/remap recording.
 | everything else M did | removed (turbo, LED adjust, vibration step, quick-trigger, profile toggle) |
 
 While M is held, the d-pad is taken out of the gamepad report, so these never leak as stick/hat input.
+The other buttons and the sticks keep working while M is held (stock froze the whole gamepad report).
 
 Details and the exact patch sites are in each patch's design note:
 [patches/paddles2026/DESIGN.txt](patches/paddles2026/DESIGN.txt),
@@ -47,10 +48,10 @@ Needs a real Python 3 (on Windows use `py -3`; the `python` on PATH may be the S
 
 ```sh
 py -3 tools/g9fw2026.py fetch                      # official legion-g9-2026_firmware_0.10.zip, hash checked
-py -3 tools/g9fw2026.py build legion-g9-2026_firmware_0.10.zip 0.14 \
+py -3 tools/g9fw2026.py build legion-g9-2026_firmware_0.10.zip 0.15 \
         patches/paddles2026/edits.txt patches/homem2026/edits.txt
-# -> legion-g9-2026_firmware_0.14.zip
-#    ota.bin sha256 ddc96d641bcd66fa5815cec88c7ed3416375bbe49ac6ce9f1882561a1bb00e91
+# -> legion-g9-2026_firmware_0.15.zip
+#    ota.bin sha256 e071ab9cc8a5095252693fa5949b868838606627de5d5e1a5f6ce2ca6b64d652
 ```
 
 To go back to stock, repackage the official image under a higher version the app will accept:
@@ -68,7 +69,7 @@ touched, so a patched app can never hard-brick the pad (MaskROM stays reachable)
 Two routes, both over USB-C:
 
 - **Legion Android app** (`com.legion.xtouch`): put the zip in `Download/legion`, open the app, firmware
-  update → **Local file**. The app only flashes a version above the installed one; 0.14 > 0.10 works.
+  update → **Local file**. The app only flashes a version above the installed one; 0.15 > 0.10 works.
 - **PC flasher** — [`tools/g9flash.py`](tools/g9flash.py), no phone needed. It drives the JieLi
   bootloader over USB-HID directly, writes the header block last so an interrupted flash stays
   recoverable, and refuses non-stock loader zones. Protocol and safety rules:
