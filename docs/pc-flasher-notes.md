@@ -1,4 +1,4 @@
-# PC flasher — G9 2026 update protocol   STATUS: tool written + simulated, NOT run on the device
+# PC flasher — G9 2026 update protocol   STATUS: used on the device (0.15 flashed 2026-12-01, Windows)
 
 Tool: `tools/g9flash.py` (hidapi; run with `py -3 -I`). Protocol recovered from the Legion "Ultra
 Controller" app 2.0.51 (`Legion_2.0.51_20260824_175720.apk`, sha256 2f204ea1…549afb):
@@ -89,9 +89,22 @@ stays in DFU) if the update is interrupted — except during block 0's own write
   strict simulated bootloader (erased, partly different and identical flash; 4 KB and 256 B blocks).
 - `g9flash.py dryrun 0.15.zip --current 0.10.zip` (0.14 gives the same numbers) (zone 0x4000/0x1000/0x1000): 5 of 59 blocks differ →
   6 erases, 600 writes; power-cut states 5 old app / 605 stay-in-DFU / 5 new app / 0 unsafe.
-- First real run: without `--yes`, check the printed zone is `upgrade_addr=0x4000 eoffset=0x1000
-  align=0x1000` before typing YES; run `probe` once while in DFU. Use a mains-powered PC, no hub.
-- NOT verified: anything on the real device — the real zone values returned by C0, Windows HID write
-  behaviour for both interfaces, timing. First real use must be attended (it can leave the pad in DFU mode,
-  from which the Legion app or this tool can flash again; the bootloader zone is never written by this
-  protocol unless C0 says so — the tool prints the zone and asks before erasing).
+- Use: `switch --yes`, then `flash <zip>` without `--yes`; check the printed zone is
+  `upgrade_addr=0x4000 eoffset=0x1000 align=0x1000` before typing YES. Mains-powered PC, no hub.
+
+## First real run (2026-12-01, Windows 11, hidapi 0.15)
+
+- `switch --yes`: `03 01` on IF1 → `3537:2003` appeared; `probe` in DFU showed one interface, IF0, usage
+  page 0xff00, as expected.
+- C0 returned exactly the expected zone (`upgrade_addr=0x4000, upgrade_len=0xffffffff, eoffset=0x1000,
+  align=0x1000`); the first C0 needed one retry.
+- The pad was on the **factory 0.08** firmware, not 0.10, so C4 showed 56 of 59 blocks different (the
+  `--current 0.10` dry run predicts 5). A dry run without `--current` (all 59 differ) still gives
+  0 unsafe power-cut states. Declining at the YES prompt (Ctrl-C) erased nothing; `reboot` returned
+  the pad to app mode.
+- Flash: 56 blocks written, `update ok`, the pad came back as `3537:1136` without a replug. The patched
+  descriptors and button reports were confirmed afterwards (README, "On the device").
+- Version check: the firmware version is byte 11 of the 20-byte GCM info reply to `01 01` (handler
+  0x1e1fa48; a constant, 0x0A in 0.10 and 0.15). GCM replies are shorter than the 64-byte IF1 input
+  report, so Windows hidapi never receives them; read the version from Android (raw USB) instead.
+  Lenovo's server has only `legion-g9-2026_firmware_0.08.zip` and `..._0.10.zip`.

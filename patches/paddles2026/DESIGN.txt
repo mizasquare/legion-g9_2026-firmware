@@ -1,4 +1,4 @@
-Paddles patch — 2026 port (legion-g9-2026 0.10)   STATUS: built + statically verified, NOT flashed
+Paddles patch — 2026 port (legion-g9-2026 0.10)   STATUS: built + statically verified; flashed in 0.15 and checked on the device
 Goal: 4 back paddles report as independent HID buttons (DroidDeck/Steam picks them up);
 M no longer starts remap/macro recording. Port of patches/paddles/ (2025, 0.48).
 Addresses are vaddr in the decrypted image; file offset = vaddr - 0x1dfc000.
@@ -48,11 +48,15 @@ BUILD (tools/g9fw2026.py build legion-g9-2026_firmware_0.10.zip 0.12 patches/pad
   above; re-disassembly decodes pb->0x1e1a3f2, ph->0x1e1a410, mrec->0x1e1a1f0, RAW load 0x64b0,
   pd->0x1e1d1ee, hk->0x1e1d2ae; descriptor parses to sticks/hat/btn17-20/btn1-16/triggers = 10 bytes.
 
-NOT VERIFIED (needs the device)
-  Runtime behaviour: that 0x64b0 holds live paddle/M bits at report-build time, that Android/Steam
-  see buttons 3/6/17/18/19, and that nothing else in the input path regresses.
-  Flashing is the only brick-risk step (untested image, sole device). Recovery if it boot-loops =
-  MaskROM USB-key rig (FTDI/RP2040); if it boots, re-flash the stock 0.11 repackage via the Legion app.
+ON THE DEVICE (in 0.15 with homem2026, flashed 2026-12-01)
+  Gamepad descriptor shows buttons 17-20 in place of the padding; the four paddles report as buttons
+  6, 3, 17, 18 one at a time (0x64b0 holds live paddle bits); M + d-pad Up reports button 19.
+  Android: buttons 3/6 arrive as BUTTON_C/BUTTON_Z and Steam takes them as back paddles; buttons
+  17/18 (L5/R5) arrive as keycode 0 ("Btn0"). Linux hid-input maps gamepad buttons above 16 to
+  BTN_TRIGGER_HAPPY, which AOSP Generic.kl does not map; button 19 (M + Up) gets the same treatment.
+  C and Z were the only free named gamepad keys, so this is a platform limit; accepted as is.
+  Back to stock: legion-g9-2026_firmware_0.16.zip (official 0.10 renamed above every patched build, so
+  the app accepts it whichever version it believes is installed), or MaskROM USB-key rig (FTDI/RP2040) if a pad ever boot-loops.
 
 FUTURE REUSE
   The same "dead code we create" trick gives room for the M-remap patch: the M+key combo bodies in the

@@ -7,9 +7,11 @@ so the pad is more useful on Steam/handheld Linux and on Android without the Leg
 No firmware is stored in this repo. The build tool downloads the official Lenovo image, checks its
 hash, and applies only our patch bytes on top of it.
 
-> **Status: built, statically verified, and emulator-tested — but not yet flashed to a physical pad.**
-> The final image is `legion-g9-2026_firmware_0.15.zip`. Flashing is the only step that can brick the
-> device; read [docs/recovery.md](docs/recovery.md) and keep a recovery rig ready before you flash.
+> **Status: flashed to a physical pad and working** (2026-12-01, one device, via the PC flasher). The
+> final image is `legion-g9-2026_firmware_0.15.zip`. Every button and M function checked on the device
+> behaves as designed, idle sleep/wake included (see [On the device](#on-the-device)). On Android only
+> two of the four paddles are usable (a platform limit, explained there). Flashing is still the only step that can brick a pad; read
+> [docs/recovery.md](docs/recovery.md) and keep a recovery rig ready before you flash.
 > **Only for the G9 2026** (`3537:1136`): do not flash it on a 2025 G9 or a G9 Wuji.
 
 ## What it changes
@@ -73,8 +75,18 @@ Two routes, both over USB-C:
 - **PC flasher** — [`tools/g9flash.py`](tools/g9flash.py), no phone needed. It drives the JieLi
   bootloader over USB-HID directly, writes the header block last so an interrupted flash stays
   recoverable, and refuses non-stock loader zones. Protocol and safety rules:
-  [docs/pc-flasher-notes.md](docs/pc-flasher-notes.md). Simulated end-to-end; **not yet run on the
-  device** — first use must be attended, on a mains-powered PC, no hub.
+  [docs/pc-flasher-notes.md](docs/pc-flasher-notes.md). Used for the first real flash (Windows,
+  mains-powered PC, no hub):
+
+  ```sh
+  py -3 -I tools/g9flash.py switch --yes                                 # app -> bootloader (3537:2003)
+  py -3 -I tools/g9flash.py flash legion-g9-2026_firmware_0.15.zip       # check the zone line, type YES
+  ```
+
+  A pad still on the factory 0.08 firmware differs from 0.10 in almost every block, so expect ~56 of
+  59 blocks to be rewritten (only ~5 from 0.10).
+
+The firmware's version byte is unchanged, so after flashing, the Legion app reports the pad as **0.10**.
 
 ## Tested before flashing
 
@@ -89,7 +101,32 @@ Because there is only one device, the firmware is checked two ways before it eve
   and a descriptor byte checked statically instead).
 
 Emulation is strong evidence the patched code runs and returns correctly; it is **not** proof the real
-chip behaves identically. On-device verification is still pending.
+chip behaves identically.
+
+## On the device
+
+0.15 was flashed on 2026-12-01 to a pad that ran the factory 0.08 firmware, then checked by reading
+its HID reports on a PC:
+
+| check | result |
+|---|---|
+| report descriptors | gamepad has buttons 17-20; consumer has AC Back and Recent apps |
+| Home / Home + A | button 13 at once; stays in the report with A |
+| four paddles | buttons 6, 3, 17, 18, each on its own |
+| M + d-pad Left / Down / Right | AC Back / AC Home / Recent apps, once, then release; no d-pad leak |
+| M + d-pad Up | button 19 only |
+| M + A | A still reported (no freeze while M is held) |
+| M + right stick | LED colour unchanged |
+| M double-press | screenshot chord (Vol- + Power), as stock |
+
+On an Android tablet: M + d-pad gives Back / Home / Recent apps as intended, and idle sleep and wake-up
+work as on stock.
+
+**Android limit:** Android names only HID gamepad buttons 1-15. The kernel turns buttons 17-20 into
+`BTN_TRIGGER_HAPPY*`, which AOSP `Generic.kl` does not map, so apps get keycode 0 ("Btn0" in Steam).
+Two paddles (buttons 3 / 6 → `BUTTON_C` / `BUTTON_Z`) work on Android. The other two (buttons 17 / 18)
+and M + Up (button 19) do not. They are only usable where the raw HID report is read, such as Steam on
+a PC or on Linux. Android has no other free gamepad keycode, so this cannot be fixed in the firmware.
 
 ## Internals
 

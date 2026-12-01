@@ -1,5 +1,6 @@
-Home/M patch — 2026 (legion-g9-2026 0.10)   STATUS: final candidate built (with paddles2026) as
-legion-g9-2026_firmware_0.15.zip + statically verified + emulated, NOT flashed
+Home/M patch — 2026 (legion-g9-2026 0.10)   STATUS: built (with paddles2026) as
+legion-g9-2026_firmware_0.15.zip, statically verified, emulated, FLASHED and checked on the device
+(2026-12-01; see ON THE DEVICE at the end)
   zip sha256    134759e371bfdcce9489468a61b3526ecdc6771bd7a3d7bbad7b22ae701b6870
   ota.bin sha256 e071ab9cc8a5095252693fa5949b868838606627de5d5e1a5f6ce2ca6b64d652
   301 plaintext bytes changed vs stock 0.10; loader zone unchanged.
@@ -102,5 +103,17 @@ BUTTON 19 = M + d-pad Up (user chose this; lives in paddles2026 hk, 0x1e1a426..0
   Verified in 0.14: `r2 = uextra(r1, p:16, l:4); if (r2 != 1) goto hk_out; r2 = uextra(r1, p:30, l:1);
   r0 <= insert(r2, p:6, l:1)`, exit goto -> 0x1e1d2ae; pd+hk = 76 of the 88 dead bytes.
 
-NOT VERIFIED (device only): actual Android behaviour of Back/Home/Recent, that the d-pad hiding feels
-right, screenshot still works, nothing in the input path regresses. Flash = only brick-risk step.
+ON THE DEVICE (0.15 flashed 2026-12-01 with tools/g9flash.py over the factory 0.08; HID reports read
+on Windows, if0)
+  - descriptors: consumer collection = Vol-, Vol+, Power, AC Home, AC Back (0x224), 0x29F (.cdesc live)
+  - Home alone -> BTN13 immediately (.h2); Home + A -> BTN1 + BTN13 (.h3)
+  - M + Left / Down / Right -> 03 10 / 03 08 / 03 20, each followed by 03 00; no hat change (.nav)
+  - M + Up -> button 19 only (hat byte 0x4f), no hat (.m9 + hk)
+  - M + A -> BTN1 reported while M is held (.m9: no freeze)
+  - M + right stick -> LED colour unchanged (.m10, checked by eye)
+  - M double-press -> 03 05 (Vol- + Power screenshot chord), unchanged
+  - Android tablet: M + Left / Down / Right = Back / Home / Recent apps as intended; idle sleep and
+    wake work (statically untouched: the sleep timer reads the raw key word written at 0x1e19882,
+    before every patch site; no changed byte is in the sleep/power-off/boot code)
+  - Button 19 is above Android's mapped gamepad range (see paddles2026 DESIGN.txt): keycode 0 on
+    Android, usable only where the raw HID report is read (Steam on a PC / Linux).
