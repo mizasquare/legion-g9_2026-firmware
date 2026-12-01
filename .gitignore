@@ -5,3 +5,7 @@ __pycache__/
 
 # Regenerable Ghidra disassembly dumps (see handoff/README.md §4).
 tools/g9_*.txt
+
+# Local venv; emulator RAM dumps contain decrypted firmware.
+.venv/
+*.ram

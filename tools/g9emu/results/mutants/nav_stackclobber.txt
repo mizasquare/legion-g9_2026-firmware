@@ -1,0 +1,260 @@
+UART[1e200c]:  
+UART[1e200c]: [00:00:00.100]~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+UART[1e200c]: [00:00:00.100]         setup_arch May 13 2026 14:58:14 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.100]~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+UART[1e200c]: [00:00:00.100]~~~~~~~~~~~~~ chip id 0 ~~~~~~~~~~~~~
+UART[1e200c]: [00:00:00.100]power return
+UART[1e200c]: [00:00:00.100]power_reset_src: 0x0
+UART[1e200c]: [00:00:00.110]=================Version===============
+UART[1e200c]: [00:00:00.110]BTCTRLER-@20240223-$02e26c3
+UART[1e200c]: [00:00:00.110]UPDATE-@20221123-$330d72d
+UART[1e200c]: [00:00:00.110]=======================================
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110](error): <Error>: [SDFILE]sdfile get_vm_addr err!!!
+UART[1e200c]: 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110](error): <Error>: [CFG BIN]open mnt/sdfile/app/btif fail
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110]--func = vm_init--
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110](error): <Error>: [CFG BIN]open mnt/sdfile/app/cfg_tool.bin fail
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110][Info]: [BOARD]Power init : ../../../../apps/hid/board/br23/board_ac6351d.c
+UART[1e200c]: [00:00:00.110]lsb 24000000
+UART[1e200c]: [00:00:00.110]add_sample 0xf
+UART[1e200c]: [00:00:00.110]add_sample 0x50000f
+UART[1e200c]: [00:00:00.110]add_sample 0x30000f
+UART[1e200c]: [00:00:00.110]vbg[0] = 0
+UART[1e200c]: [00:00:00.110]vbg[1] = 0
+UART[1e200c]: [00:00:00.120]vbg[2] = 0
+UART[1e200c]: [00:00:00.120]vbg[3] = 0
+UART[1e200c]: [00:00:00.120]vbg[4] = 0
+UART[1e200c]: [00:00:00.120]vbg[5] = 0
+UART[1e200c]: [00:00:00.120]vbg[6] = 0
+UART[1e200c]: [00:00:00.130]vbg[7] = 0
+UART[1e200c]: [00:00:00.130]vbg[8] = 0
+UART[1e200c]: [00:00:00.130]vbg[9] = 0
+UART[1e200c]: [00:00:00.130]vbg[10] = 0
+UART[1e200c]: [00:00:00.130]vbg[11] = 0
+UART[1e200c]: [00:00:00.130]vbg[12] = 0
+UART[1e200c]: [00:00:00.140]vbg[13] = 0
+UART[1e200c]: [00:00:00.140]vbg[14] = 0
+UART[1e200c]: [00:00:00.140]vbg[15] = 0
+UART[1e200c]: [00:00:00.140]vbg[16] = 0
+UART[1e200c]: [00:00:00.140]vbg[17] = 0
+UART[1e200c]: [00:00:00.150]vbg[18] = 0
+UART[1e200c]: [00:00:00.150]vbg[19] = 0
+UART[1e200c]: [00:00:00.150]vbg[20] = 0
+UART[1e200c]: [00:00:00.150]vbg[21] = 0
+UART[1e200c]: [00:00:00.150]vbg[22] = 0
+UART[1e200c]: [00:00:00.160]vbg[23] = 0
+UART[1e200c]: [00:00:00.160]vbg[24] = 0
+UART[1e200c]: [00:00:00.160]vbg[25] = 0
+UART[1e200c]: [00:00:00.160]vbg[26] = 0
+UART[1e200c]: [00:00:00.160]vbg[27] = 0
+UART[1e200c]: [00:00:00.170]vbg[28] = 0
+UART[1e200c]: [00:00:00.170]vbg[29] = 0
+UART[1e200c]: [00:00:00.170]vbg[30] = 0
+UART[1e200c]: [00:00:00.170]vbg[31] = 0
+UART[1e200c]: [00:00:00.170]LDOREF = 0
+UART[1e200c]: [00:00:00.210]vbat = 0 mv;  voltage: 31655090
+UART[1e200c]: [00:00:00.250]dtemp = 0 mv
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGread bt name err
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGbt name config:JL_HID_DEBUG
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Debug]: USER_CFGread rf err
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGrf config:10
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGwarning_tone_v:240 poweroff_tone_v:220
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGauto_off_time:0
+UART[1e200c]: 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.260](error): <Error>: [SYSCFG]key_mac all 0
+UART[1e200c]: 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.260](error): <Error>: [CFG BIN]open mnt/sdfile/app/btif fail
+UART[1e200c]: 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.260](error): <Error>: [SYSCFG]key_mac all 0
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.260][Info]: USER_CFGmac:
+UART[1e200c]: 
+UART[1e200c]: 00 00 00 00 00 00 
+UART[1e200c]: [00:00:00.260][Info]: [BOARD]zikway devices init...
+UART[1e200c]: [00:00:00.260]sys_clk=24000000
+UART[1e200c]: [00:00:00.260][33m[1mm_sub_mode = 0
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:00.260]user VM read 0 ret=-250
+UART[1e200c]: [00:00:00.260]is_soft_reset = 0, 0
+UART[1e200c]: [00:00:00.260]user VM write 33 ret=-250
+UART[1e200c]: [00:00:00.300]key_pressed=0
+UART[1e200c]: [00:00:00.350]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.400]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.450]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.500]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.550]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.600]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.650]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.700]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.750]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.750][31m[1mm_gpad_stu=0
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:00.750][32m[1mm_mode_stu=0,m_sub_mode=0
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:00.750]add_sample 0x0
+UART[1e200c]: [00:00:00.750]add_sample 0x2
+UART[1e200c]: [00:00:00.750]add_sample 0x1
+UART[1e200c]: [00:00:00.750]add_sample 0x4
+UART[1e200c]: [00:00:00.750][Info]: [BOARD]board_init
+UART[1e200c]: [00:00:00.750][Info]: [TEST-UPDATE]testbox msg handle reg:1e163d2
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.750]app_update_cfg:0,0,1
+UART[1e200c]: [00:00:00.750][Info]: [APP-UPDATE]<--------update_result_deal=0x5a00 0--------->
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.750]=================update_param_len:908 404
+UART[1e200c]: [00:00:00.750]>>>>>>>>>>>>>>>>>app_main...
+UART[1e200c]: [00:00:00.750]audio_dec_init
+UART[1e200c]: [00:00:00.750][Info]: [AUDIO-DAC]audio_dac_init
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.750]cfg DAC_DTB:32767,ret = -250
+UART[1e200c]: [00:00:00.760][Info]: [AUDIO-DAC]DAC LR OUTPUT
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.890][Info]: [AUDIO-DAC]dac trim l -2048 r -2048 rl -2048 rr 0
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.890][Info]: [APP_AUDIO]app_audio_set_volume= 27
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.890][Info]: [APP_AUDIO]app_audio_get_volume= 27
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.890][Info]: [APP_AUDIO]app_audio_set_volume= 27
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.890]audio_enc_init
+UART[1e200c]: [00:00:01.890][Info]: [AUDIO-DAC]fifo init : 0x90a8 0x800 0x0 0x0 0x0
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.890][Info]: [AUDIO-DAC]DAC LR OUTPUT
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.930][Info]: [AUDIO-DAC]dac stop
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.930][Info]: APPrun app>>> app_zikway
+UART[1e200c]: [00:00:01.930][Info]: APPMay 13 2026,14:58:10
+UART[1e200c]: [00:00:01.930][Info]: [APP_ZK]=======================================
+UART[1e200c]: [00:00:01.930][Info]: [APP_ZK]-------------HID DEMO-----------------
+UART[1e200c]: [00:00:01.930][Info]: [APP_ZK]=======================================
+UART[1e200c]: [00:00:01.930]sys_clk=240000000
+UART[1e200c]: [00:00:01.930][Info]: [APP_ZK]Chip ID=0, sys_clk=240000000 lsb_clk=60000000...
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.930][Info]: [APP_ZK]P3_PINR_CON 5e P33_CON_GET 94 
+UART[1e200c]: [00:00:01.930][34m[1mMODEL, VERSION:XJ-G92026,Va
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.930]joystick[0]: dir=0,0, calx=84(166),250,416(166), caly=84(166),250,416(166)
+UART[1e200c]: [00:00:01.930]joystick[1]: dir=0,1, calx=84(166),250,416(166), caly=84(166),250,416(166)
+UART[1e200c]: [00:00:01.930]trigger[0]: cal=0,300
+UART[1e200c]: [00:00:01.930]trigger[1]: cal=0,300
+UART[1e200c]: [00:00:01.930]app_motor_init
+UART[1e200c]: [00:00:01.930]gamepade_init
+UART[1e200c]: [00:00:01.930]joystick[0] circle_limit:0 deadzone=10 0,turn=0 0
+UART[1e200c]: [00:00:01.930]joystick[1] circle_limit:0 deadzone=10 0,turn=0 0
+UART[1e200c]: [00:00:01.930]trigger[0] deadzone=5 5,turn=0
+UART[1e200c]: [00:00:01.930]trigger[1] deadzone=5 5,turn=0
+UART[1e200c]: [00:00:01.930]m_gpad_current_setp=4f0f, 280
+UART[1e200c]: [00:00:01.930]crc len err
+UART[1e200c]: [00:00:01.930][31m[1mgamepad_setting_check failed, reset setting
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.960]map size = 1336, gamepad_set_tr size = 280, gamepad_def_tr size = 274
+UART[1e200c]: [00:00:01.960]GAMEPAD_CONFIG_MAX = 1, GAMEPAD_MACRO_MAX =4
+UART[1e200c]: [00:00:01.960]m_gpad_cfg_idx = 0
+UART[1e200c]: [00:00:01.960]m_support_map_kb_key=0x0
+UART[1e200c]: [00:00:01.960]joystick[0] turn=0 0
+UART[1e200c]: [00:00:01.960][33m[1mjoy[0] circle_limit:0, dynamic_cal:0, anti_shake:1[0m
+UART[1e200c]: [00:00:01.960]joystick[1] turn=0 0
+UART[1e200c]: [00:00:01.960][33m[1mjoy[1] circle_limit:0, dynamic_cal:0, anti_shake:1[0m
+UART[1e200c]: [00:00:01.960]trigger[0] deadzone=5 5,turn=0
+UART[1e200c]: [00:00:01.960]trigger[1] deadzone=5 5,turn=0
+UART[1e200c]: [00:00:01.970]sensor curve[0]: dir, min, curve, speed, y_div_x, smooth 0,0,42,60,10,60
+UART[1e200c]: [00:00:01.970]sp=1959 maxs=818
+UART[1e200c]: [00:00:01.970]joystick[0] deadzone=10 0
+UART[1e200c]: [00:00:01.970]joystick curve init 0: point1(10,0), point1(30,30), point2(70,70), point3(100,100),
+UART[1e200c]: [00:00:01.970]joystick[1] deadzone=10 0
+UART[1e200c]: [00:00:01.970]joystick curve init 1: point1(10,0), point1(30,30), point2(70,70), point3(100,100),
+UART[1e200c]: [00:00:01.970][33m[1mset motor_key[0]:0[0m
+UART[1e200c]: [00:00:01.970][33m[1mset motor_key[1]:0[0m
+UART[1e200c]: [00:00:01.970][33m[1mset motor_key[2]:0[0m
+UART[1e200c]: [00:00:01.970][33m[1mset motor_key[3]:0[0m
+UART[1e200c]: [00:00:01.970]crc len err
+UART[1e200c]: [00:00:01.970]erase def setting:0
+UART[1e200c]: [00:00:01.970][31m[1mdef[0] crc err=eddf,len=10
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.970]crc len err
+UART[1e200c]: [00:00:01.970]erase def setting:1
+UART[1e200c]: [00:00:01.980][31m[1mdef[1] crc err=d01f,len=10
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.980]crc len err
+UART[1e200c]: [00:00:01.980]erase def setting:2
+UART[1e200c]: [00:00:01.980][31m[1mdef[2] crc err=941f,len=10
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.980]crc len err
+UART[1e200c]: [00:00:01.980]erase def setting:3
+UART[1e200c]: [00:00:01.980][31m[1mdef[3] crc err=a9df,len=10
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.980][31m[1mm_report_rate_index=0[0m
+UART[1e200c]: [00:00:01.980][34m[1mm_gpad_mode = 0x0, 0x0
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.980](error): <Error>: [APP_ZK]snif Name : otg busy...
+UART[1e200c]: 
+INJECT: booted idle state reached, running glue cases
+CASE idle           mode=7 raw=00000000 calls=1 -> 2 sends | sites 
+     send(h=62e4, len=4) = [a5 04 fa a3]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE A              mode=7 raw=00000001 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 01 02 ff 00]
+CASE dpadLeft       mode=7 raw=00040000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 06 00 02 ff 00]
+CASE Home           mode=7 raw=00001000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 12 ff 00]
+CASE Home+A         mode=7 raw=00001001 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 01 12 ff 00]
+CASE Home+Up        mode=7 raw=00011000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 00 00 12 ff 00]
+CASE M              mode=7 raw=40000000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+Left         mode=7 raw=40040000 calls=3 -> FAULT ABI violation: r4 4040404->4040400 | sites 
+     send(h=62f0, len=3) = [03 10 04]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+Down         mode=7 raw=40020000 calls=3 -> FAULT ABI violation: r4 4040404->4040400 | sites 
+     send(h=62f0, len=3) = [03 08 04]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+Right        mode=7 raw=40080000 calls=3 -> FAULT ABI violation: r4 4040404->4040400 | sites 
+     send(h=62f0, len=3) = [03 20 04]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+Up           mode=7 raw=40010000 calls=2 -> FAULT ABI violation: r4 4040404->4040400 | sites 
+     send(h=62f0, len=3) = [03 00 04]
+     send(h=62f0, len=10) = [01 80 80 80 80 4f 00 02 ff 00]
+CASE M+Up+Left      mode=7 raw=40050000 calls=2 -> 2 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+A            mode=7 raw=40000001 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 01 02 ff 00]
+CASE paddle1        mode=7 raw=00800000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 20 02 ff 00]
+CASE paddle2        mode=7 raw=01000000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 04 02 ff 00]
+CASE paddle3        mode=7 raw=02000000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 1f 00 02 ff 00]
+CASE paddle4        mode=7 raw=04000000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 2f 00 02 ff 00]
+CASE allPaddles     mode=7 raw=07800000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 3f 24 02 ff 00]
+CASE idle/m11       mode=11 raw=00000000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=37) = [43 a1 c8 00 02 00 00 80 00 80 00 80 00 80 00 00]
+CASE Left/m11       mode=11 raw=00040000 calls=1 -> 0 sends | sites 
+CASE Up/m11         mode=11 raw=00010000 calls=1 -> 0 sends | sites 
+CASE M+Left/m11     mode=11 raw=40040000 calls=2 -> FAULT ABI violation: r4 4040404->4040400 | sites 
+     send(h=62f0, len=3) = [03 10 04]
+CASE Home/m11       mode=11 raw=00001000 calls=3 -> FAULT ABI violation: r4 4040404->4040400 | sites 
+     send(h=62f0, len=3) = [03 00 04]
+CASE M+Left/m4      mode=4 raw=40040000 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=64) = [01 80 7f 80 7f 00 ff 01 06 08 00 00 01 00 42 f4]
+final pc=365a sp=201000 steps=30462901 irq_entries=1222 exceptions=0

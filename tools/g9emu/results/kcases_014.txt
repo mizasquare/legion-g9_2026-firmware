@@ -1,0 +1,27 @@
+INJECT: booted idle state reached, running glue cases
+CASE idle           mode=7 raw=00000000 calls=20 -> 0 sends | sites 1e19b38x1
+     ram changes: 5d38:24>c8 5d39:18>19 5f33:09>13 5f3d:00>01 5ff8:ee>e4 5ff9:02>0c 5ffc:9b>00 5ffd:5a>00 5fff:05>00 6000:9b>00 6001:5a>00 6003:05>00 601c:00>9b 601d:00>5a 601f:00>05 604c:ee>e4 604d:02>0c 6050:9b>00 6051:5a>00 6053:05>00 6054:9b>00 6055:5a>00 6057:05>00 64bd:ff>00 6720:09>12 6722:09>12 6726:09>12 6728:09>12 672e:09>12 6732:09>12 6736:09>12 6738:09>12 673c:09>12 6750:09>12 6754:09>12
+CASE M+Select       mode=7 raw=40000400 calls=40 -> 0 sends | sites 1e19b38x2
+     ram changes: 5d38:c8>e8 5d39:19>1c 5f33:13>3b 5ff8:e4>74 5ff9:0c>0e 601c:9b>00 601d:5a>00 601f:05>00 604c:e4>74 604d:0c>0e 6720:12>00 6722:12>00 6726:12>00 6728:12>00 672e:12>00 6732:12>00 6736:12>00 6738:12>00 673c:12>00 6750:12>00 6754:12>00
+CASE M+Start        mode=7 raw=40000800 calls=40 -> 0 sends | sites 
+     ram changes: 5d38:e8>08 5d39:1c>20 5f33:3b>63 5ff8:74>04 5ff9:0e>10 604c:74>04 604d:0e>10
+CASE M+R2long       mode=7 raw=40000100 calls=320 -> 0 sends | sites 1e19b38x4
+     ram changes: 5d39:20>39 5d68:01>06 5f33:63>a3 5ff8:04>84 5ff9:10>1c 6028:00>01 604c:04>84 604d:10>1c 6210:e8>70 6211:03>17
+CASE M+L2long       mode=7 raw=40000200 calls=320 -> 0 sends | sites 1e19b38x3
+     ram changes: 5d39:39>52 5d68:06>09 5f33:a3>e3 5ff8:84>04 5ff9:1c>29 5fff:00>40 6003:00>40 600b:00>40 600f:00>40 604c:84>04 604d:1c>29 6210:70>28 6211:17>23 675c:00>40 675d:00>01
+CASE M+Along        mode=7 raw=40000001 calls=320 -> 0 sends | sites 1e19b38x1
+     ram changes: 5d39:52>6b 5d68:09>0c 5f33:e3>23 5ff8:04>84 5ff9:29>35 6007:00>40 604c:04>84 604d:29>35 6210:28>e0 6211:23>2e 675c:40>80 675d:01>02
+CASE M+HomeLong     mode=7 raw=40001000 calls=320 -> 0 sends | sites 
+     ram changes: 5d39:6b>84 5f33:23>63 5ff8:84>04 5ff9:35>42 604c:84>04 604d:35>42 675c:80>c0 675d:02>03
+CASE M+Aturbo       mode=7 raw=40000001 calls=35 -> 0 sends | sites 
+     ram changes: 5d38:08>c4 5d39:84>86 5f33:63>86 5ff8:04>62 5ff9:42>43 604c:04>62 604d:42>43 675c:c0>e3
+CASE HomeDouble     mode=7 raw=00001000 calls=45 -> 0 sends | sites 1e19b38x1
+     ram changes: 5d38:c4>48 5d39:86>8a 5d68:0c>11 5f33:86>b3 5ff8:62>24 5ff9:43>45 6013:00>40 604c:62>24 604d:43>45 6210:e0>68 6211:2e>42 675c:e3>e8
+CASE Home+Up        mode=7 raw=00011000 calls=70 -> 0 sends | sites 
+     ram changes: 5d38:48>c0 5d39:8a>8f 5f33:b3>f9 5ff8:24>e0 5ff9:45>47 604c:24>e0 604d:45>47
+CASE Home+Down      mode=7 raw=00021000 calls=70 -> 0 sends | sites 
+     ram changes: 5d38:c0>38 5d39:8f>95 5f33:f9>3f 5ff8:e0>9c 5ff9:47>4a 604c:e0>9c 604d:47>4a
+CASE M+Left         mode=7 raw=40040000 calls=40 -> 0 sends | sites 
+     ram changes: 5d38:38>58 5d39:95>98 5f33:3f>67 5ff8:9c>2c 5ff9:4a>4c 604c:9c>2c 604d:4a>4c
+CASE paddle+M       mode=7 raw=40800000 calls=40 -> 0 sends | sites 
+     ram changes: 5d38:58>78 5d39:98>9b 5f33:67>8f 5ff8:2c>bc 5ff9:4c>4d 604c:2c>bc 604d:4c>4d

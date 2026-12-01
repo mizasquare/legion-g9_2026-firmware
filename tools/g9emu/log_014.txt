@@ -1,0 +1,245 @@
+UART[1e200c]:  
+UART[1e200c]: [00:00:00.100]~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+UART[1e200c]: [00:00:00.100]         setup_arch May 13 2026 14:58:14 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.100]~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+UART[1e200c]: [00:00:00.100]~~~~~~~~~~~~~ chip id 0 ~~~~~~~~~~~~~
+UART[1e200c]: [00:00:00.100]power return
+UART[1e200c]: [00:00:00.100]power_reset_src: 0x0
+UART[1e200c]: [00:00:00.110]=================Version===============
+UART[1e200c]: [00:00:00.110]BTCTRLER-@20240223-$02e26c3
+UART[1e200c]: [00:00:00.110]UPDATE-@20221123-$330d72d
+UART[1e200c]: [00:00:00.110]=======================================
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110](error): <Error>: [SDFILE]sdfile get_vm_addr err!!!
+UART[1e200c]: 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110](error): <Error>: [CFG BIN]open mnt/sdfile/app/btif fail
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110]--func = vm_init--
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110](error): <Error>: [CFG BIN]open mnt/sdfile/app/cfg_tool.bin fail
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110][Info]: [BOARD]Power init : ../../../../apps/hid/board/br23/board_ac6351d.c
+ROM call 1127d8 (r0=1 r1=1e50c0 r2=8) from 200047e unknown, returning 0
+UART[1e200c]: [00:00:00.110]lsb 24000000
+UART[1e200c]: [00:00:00.110]add_sample 0xf
+UART[1e200c]: [00:00:00.110]add_sample 0x50000f
+UART[1e200c]: [00:00:00.110]add_sample 0x30000f
+UART[1e200c]: [00:00:00.110]vbg[0] = 0
+UART[1e200c]: [00:00:00.110]vbg[1] = 0
+UART[1e200c]: [00:00:00.120]vbg[2] = 0
+UART[1e200c]: [00:00:00.120]vbg[3] = 0
+UART[1e200c]: [00:00:00.120]vbg[4] = 0
+UART[1e200c]: [00:00:00.120]vbg[5] = 0
+UART[1e200c]: [00:00:00.120]vbg[6] = 0
+UART[1e200c]: [00:00:00.130]vbg[7] = 0
+UART[1e200c]: [00:00:00.130]vbg[8] = 0
+UART[1e200c]: [00:00:00.130]vbg[9] = 0
+UART[1e200c]: [00:00:00.130]vbg[10] = 0
+UART[1e200c]: [00:00:00.130]vbg[11] = 0
+UART[1e200c]: [00:00:00.130]vbg[12] = 0
+UART[1e200c]: [00:00:00.140]vbg[13] = 0
+UART[1e200c]: [00:00:00.140]vbg[14] = 0
+UART[1e200c]: [00:00:00.140]vbg[15] = 0
+UART[1e200c]: [00:00:00.140]vbg[16] = 0
+UART[1e200c]: [00:00:00.140]vbg[17] = 0
+UART[1e200c]: [00:00:00.150]vbg[18] = 0
+UART[1e200c]: [00:00:00.150]vbg[19] = 0
+UART[1e200c]: [00:00:00.150]vbg[20] = 0
+UART[1e200c]: [00:00:00.150]vbg[21] = 0
+UART[1e200c]: [00:00:00.150]vbg[22] = 0
+UART[1e200c]: [00:00:00.160]vbg[23] = 0
+UART[1e200c]: [00:00:00.160]vbg[24] = 0
+UART[1e200c]: [00:00:00.160]vbg[25] = 0
+UART[1e200c]: [00:00:00.160]vbg[26] = 0
+UART[1e200c]: [00:00:00.160]vbg[27] = 0
+UART[1e200c]: [00:00:00.170]vbg[28] = 0
+UART[1e200c]: [00:00:00.170]vbg[29] = 0
+UART[1e200c]: [00:00:00.170]vbg[30] = 0
+UART[1e200c]: [00:00:00.170]vbg[31] = 0
+UART[1e200c]: [00:00:00.170]LDOREF = 0
+UART[1e200c]: [00:00:00.210]vbat = 0 mv;  voltage: 31655090
+UART[1e200c]: [00:00:00.250]dtemp = 0 mv
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGread bt name err
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGbt name config:JL_HID_DEBUG
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Debug]: USER_CFGread rf err
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGrf config:10
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGwarning_tone_v:240 poweroff_tone_v:220
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGauto_off_time:0
+UART[1e200c]: 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.260](error): <Error>: [SYSCFG]key_mac all 0
+UART[1e200c]: 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.260](error): <Error>: [CFG BIN]open mnt/sdfile/app/btif fail
+UART[1e200c]: 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.260](error): <Error>: [SYSCFG]key_mac all 0
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.260][Info]: USER_CFGmac:
+UART[1e200c]: 
+UART[1e200c]: 00 00 00 00 00 00 
+UART[1e200c]: [00:00:00.260][Info]: [BOARD]zikway devices init...
+UART[1e200c]: [00:00:00.260]sys_clk=24000000
+UART[1e200c]: [00:00:00.260][33m[1mm_sub_mode = 0
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:00.260]user VM read 0 ret=-250
+UART[1e200c]: [00:00:00.260]is_soft_reset = 0, 0
+UART[1e200c]: [00:00:00.260]user VM write 33 ret=-250
+UART[1e200c]: [00:00:00.300]key_pressed=0
+UART[1e200c]: [00:00:00.350]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.400]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.450]key_pressed=5005a9b
+[4000000] pc=1e27ad8 hot: 1e27ad8(8046) 1e27ada(8046) 1e27ad4(8044) 1e16dea(1648) 1e16e06(829) 1e16e12(829) 1e16de4(828) 1e16e0c(827)
+UART[1e200c]: [00:00:00.500]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.550]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.600]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.650]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.700]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.750]key_pressed=5005a9b
+UART[1e200c]: [00:00:00.750][31m[1mm_gpad_stu=0
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:00.750][32m[1mm_mode_stu=0,m_sub_mode=0
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:00.750]add_sample 0x0
+UART[1e200c]: [00:00:00.750]add_sample 0x2
+UART[1e200c]: [00:00:00.750]add_sample 0x1
+UART[1e200c]: [00:00:00.750]add_sample 0x4
+UART[1e200c]: [00:00:00.750][Info]: [BOARD]board_init
+UART[1e200c]: [00:00:00.750][Info]: [TEST-UPDATE]testbox msg handle reg:1e163d2
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.750]app_update_cfg:0,0,1
+UART[1e200c]: [00:00:00.750][Info]: [APP-UPDATE]<--------update_result_deal=0x5a00 0--------->
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.750]=================update_param_len:908 404
+UART[1e200c]: [00:00:00.750]>>>>>>>>>>>>>>>>>app_main...
+UART[1e200c]: [00:00:00.750]audio_dec_init
+UART[1e200c]: [00:00:00.750][Info]: [AUDIO-DAC]audio_dac_init
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.750]cfg DAC_DTB:32767,ret = -250
+UART[1e200c]: [00:00:00.760][Info]: [AUDIO-DAC]DAC LR OUTPUT
+UART[1e200c]: 
+[8000000] pc=365a hot: 365a(14327) 1e27ad4(8305) 1e27ada(8303) 1e27ad8(8298) 1e16de6(54) 1e16dea(54) 1e16de8(52) 200186e(21)
+[12000000] pc=365a hot: 365a(40111) 200185a(17) 2001854(16) 200186a(15) 2001886(14) 200185e(14) 2001868(13) 2001874(13)
+[16000000] pc=1e16de6 hot: 1e16dea(10363) 1e16de8(9451) 1e16de6(9415) 1e16dec(941) 1e16de4(940) 1e0fd62(929) 1e0fd50(854) 1e0fd5a(854)
+UART[1e200c]: [00:00:01.890][Info]: [AUDIO-DAC]dac trim l -2048 r -2048 rl -2048 rr 0
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.890][Info]: [APP_AUDIO]app_audio_set_volume= 27
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.890][Info]: [APP_AUDIO]app_audio_get_volume= 27
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.890][Info]: [APP_AUDIO]app_audio_set_volume= 27
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.890]audio_enc_init
+UART[1e200c]: [00:00:01.890][Info]: [AUDIO-DAC]fifo init : 0x90a8 0x800 0x0 0x0 0x0
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.890][Info]: [AUDIO-DAC]DAC LR OUTPUT
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.930][Info]: [AUDIO-DAC]dac stop
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.930][Info]: APPrun app>>> app_zikway
+UART[1e200c]: [00:00:01.930][Info]: APPMay 13 2026,14:58:10
+UART[1e200c]: [00:00:01.930][Info]: [APP_ZK]=======================================
+UART[1e200c]: [00:00:01.930][Info]: [APP_ZK]-------------HID DEMO-----------------
+UART[1e200c]: [00:00:01.930][Info]: [APP_ZK]=======================================
+UART[1e200c]: [00:00:01.930]sys_clk=240000000
+UART[1e200c]: [00:00:01.930][Info]: [APP_ZK]Chip ID=0, sys_clk=240000000 lsb_clk=60000000...
+UART[1e200c]: 
+UART[1e200c]: [00:00:01.930][Info]: [APP_ZK]P3_PINR_CON 5e P33_CON_GET 94 
+UART[1e200c]: [00:00:01.930][34m[1mMODEL, VERSION:XJ-G92026,Va
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.930]joystick[0]: dir=0,0, calx=84(166),250,416(166), caly=84(166),250,416(166)
+UART[1e200c]: [00:00:01.930]joystick[1]: dir=0,1, calx=84(166),250,416(166), caly=84(166),250,416(166)
+UART[1e200c]: [00:00:01.930]trigger[0]: cal=0,300
+UART[1e200c]: [00:00:01.930]trigger[1]: cal=0,300
+UART[1e200c]: [00:00:01.930]app_motor_init
+UART[1e200c]: [00:00:01.930]gamepade_init
+UART[1e200c]: [00:00:01.930]joystick[0] circle_limit:0 deadzone=10 0,turn=0 0
+UART[1e200c]: [00:00:01.930]joystick[1] circle_limit:0 deadzone=10 0,turn=0 0
+UART[1e200c]: [00:00:01.930]trigger[0] deadzone=5 5,turn=0
+UART[1e200c]: [00:00:01.930]trigger[1] deadzone=5 5,turn=0
+UART[1e200c]: [00:00:01.930]m_gpad_current_setp=4f0f, 280
+UART[1e200c]: [00:00:01.930]crc len err
+UART[1e200c]: [00:00:01.930][31m[1mgamepad_setting_check failed, reset setting
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.960]map size = 1336, gamepad_set_tr size = 280, gamepad_def_tr size = 274
+UART[1e200c]: [00:00:01.960]GAMEPAD_CONFIG_MAX = 1, GAMEPAD_MACRO_MAX =4
+UART[1e200c]: [00:00:01.960]m_gpad_cfg_idx = 0
+UART[1e200c]: [00:00:01.960]m_support_map_kb_key=0x0
+UART[1e200c]: [00:00:01.960]joystick[0] turn=0 0
+UART[1e200c]: [00:00:01.960][33m[1mjoy[0] circle_limit:0, dynamic_cal:0, anti_shake:1[0m
+UART[1e200c]: [00:00:01.960]joystick[1] turn=0 0
+UART[1e200c]: [00:00:01.960][33m[1mjoy[1] circle_limit:0, dynamic_cal:0, anti_shake:1[0m
+UART[1e200c]: [00:00:01.960]trigger[0] deadzone=5 5,turn=0
+UART[1e200c]: [00:00:01.960]trigger[1] deadzone=5 5,turn=0
+UART[1e200c]: [00:00:01.970]sensor curve[0]: dir, min, curve, speed, y_div_x, smooth 0,0,42,60,10,60
+UART[1e200c]: [00:00:01.970]sp=1959 maxs=818
+UART[1e200c]: [00:00:01.970]joystick[0] deadzone=10 0
+UART[1e200c]: [00:00:01.970]joystick curve init 0: point1(10,0), point1(30,30), point2(70,70), point3(100,100),
+UART[1e200c]: [00:00:01.970]joystick[1] deadzone=10 0
+UART[1e200c]: [00:00:01.970]joystick curve init 1: point1(10,0), point1(30,30), point2(70,70), point3(100,100),
+UART[1e200c]: [00:00:01.970][33m[1mset motor_key[0]:0[0m
+UART[1e200c]: [00:00:01.970][33m[1mset motor_key[1]:0[0m
+UART[1e200c]: [00:00:01.970][33m[1mset motor_key[2]:0[0m
+UART[1e200c]: [00:00:01.970][33m[1mset motor_key[3]:0[0m
+UART[1e200c]: [00:00:01.970]crc len err
+UART[1e200c]: [00:00:01.970]erase def setting:0
+UART[1e200c]: [00:00:01.970][31m[1mdef[0] crc err=eddf,len=10
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.970]crc len err
+UART[1e200c]: [00:00:01.970]erase def setting:1
+UART[1e200c]: [00:00:01.980][31m[1mdef[1] crc err=d01f,len=10
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.980]crc len err
+UART[1e200c]: [00:00:01.980]erase def setting:2
+UART[1e200c]: [00:00:01.980][31m[1mdef[2] crc err=941f,len=10
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.980]crc len err
+UART[1e200c]: [00:00:01.980]erase def setting:3
+UART[1e200c]: [00:00:01.980][31m[1mdef[3] crc err=a9df,len=10
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.980][31m[1mm_report_rate_index=0[0m
+UART[1e200c]: [00:00:01.980][34m[1mm_gpad_mode = 0x0, 0x0
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:01.980](error): <Error>: [APP_ZK]snif Name : otg busy...
+UART[1e200c]: 
+[20000000] pc=365a hot: 365a(14627) 1e16dea(5041) 1e16de8(4580) 1e16de6(4572) 1e0fd62(471) 1e16de4(460) 1e16dec(447) 1e0fd50(422)
+[24000000] pc=365a hot: 365a(40011) 2001878(18) 2001854(16) 2001876(15) 2001874(15) 200187a(15) 2001898(14) 2001868(14)
+[28000000] pc=365a hot: 365a(39970) 2001864(17) 2001886(15) 2001852(15) 20018a4(15) 200185e(15) 200186e(15) 20018de(14)
+[32000000] pc=365a hot: 365a(40013) 200186a(17) 200186c(16) 2001878(15) 2001886(15) 20018b4(14) 2001868(13) 200185e(13)
+[36000000] pc=365a hot: 365a(40012) 2001852(14) 2001854(13) 2001868(13) 20018ba(13) 200186a(13) 200185a(13) 2001876(12)
+[40000000] pc=365a hot: 365a(39969) 2001876(17) 2001874(17) 2001868(15) 200185e(15) 200185a(15) 2001886(14) 200186c(14)
+ROM calls: {1127c0: 5, 1127d8: 1, 1127b0: c, 1127b8: 21, 1127b4: 13, 1127a8: 16}
+swi entries 826, timer ticks delivered 399, os ticks 400
+COUNT 1e180c8 = 1 (first at step 1571310)
+COUNT 1e1964a = 10 (first at step 2003163)
+COUNT 1e19b32 = 0 (first at step -)
+COUNT 1e19b38 = 1 (first at step 2503741)
+COUNT 1e19ce4 = 0 (first at step -)
+COUNT 1e19d34 = 0 (first at step -)
+COUNT 1e19e50 = 0 (first at step -)
+COUNT 1e19ec6 = 0 (first at step -)
+COUNT 1e19ef0 = 0 (first at step -)
+COUNT 1e19fe2 = 0 (first at step -)
+COUNT 1e1a07a = 0 (first at step -)
+COUNT 1e1a1ea = 0 (first at step -)
+COUNT 1e1d0f4 = 0 (first at step -)
+COUNT 1e1d1ea = 0 (first at step -)
+COUNT 1e1d2aa = 0 (first at step -)
+COUNT 1e1d322 = 0 (first at step -)
+COUNT 1e1d926 = 0 (first at step -)
+COUNT 1e1dfd4 = 0 (first at step -)
+COUNT 1e1e036 = 0 (first at step -)
+COUNT 1e1e03c = 0 (first at step -)
+vector table 0x2bf00: [0]=1840 [1]=1840 [3]=1e08474 [5]=1e25df0 [6]=1e2416a [10]=1e2652a [12]=1e10240 [20]=1e361f6 [23]=1e2475a [33]=1e0e974 [60]=1ca8
+distinct call targets: 387
+call targets: 40 1852 186e 1ae4 1b30 1bd6 1cde 1e2c 2330 3486 34c2 1e001da 1e001f2 1e0048e 1e0051a 1e00554 1e005c4 1e005fe 1e00638 1e00672 1e0069c 1e006d4 1e00750 1e00772 1e008e0 1e008f8 1e0091e 1e009da 1e00a10 1e00a22 1e00a8e 1e03e94 1e04250 1e0436a 1e0437a 1e04636 1e046bc 1e04872 1e049d0 1e049f6 1e04a38 1e04a58 1e04ada 1e04b92 1e04dd2 1e04df2 1e04eae 1e04f84 1e04fe6 1e0506c 1e050c0 1e051f4 1e05298 1e0529a 1e05398 1e053de 1e054b0 1e054c6 1e054da 1e05542 1e057a6 1e058aa 1e059c4 1e061e6 1e0645a 1e0645e 1e06462 1e06470 1e0647c 1e06576 1e065c8 1e065e6 1e06738 1e06762 1e0683c 1e068a4 1e068c4 1e068e8 1e068f2 1e069be 1e069c2 1e069e4 1e06a44 1e06a6c 1e06ae0 1e06aee 1e06b7c 1e06bba 1e06be8 1e06c46 1e06cce 1e06ce6 1e06d36 1e06e2c 1e06e60 1e06e6e 1e070c2 1e070ee 1e0760a 1e07e78 1e0809c 1e080a8 1e08230 1e08380 1e08382 1e083d6 1e083fc 1e08408 1e08428 1e0860a 1e0863c 1e0863e 1e0c906 1e0ccf2 1e0cd60 1e0cd76 1e0cd8c 1e0cdae 1e0cdcc 1e0d122 1e0d13a 1e0e0f0 1e0e10a 1e0e140 1e0e184 1e0e99c 1e0e9c6 1e0ea88 1e0eb34 1e0ebf0 1e0f5a2 1e0f5b2 1e0f5e0 1e0f616 1e0f66c 1e0f95e 1e0fa4e 1e0fa66 1e0fa74 1e0fba2 1e0fd10 1e0fd40 1e0fd76 1e0fe5a 1e10018 1e10024 1e1006e 1e10080 1e10092 1e10164 1e101de 1e10514 1e107cc 1e114e0 1e11b7e 1e127b4 1e1281c 1e12866 1e1286c 1e12878 1e12934 1e12940 1e12976 1e13e2e 1e156d2 1e15792 1e15796 1e1589e 1e15df8 1e16498 1e164ac 1e164c0 1e164d6 1e1653a 1e166ee 1e166fe 1e167a6 1e167ea 1e167fa 1e1680c 1e16b66 1e16bd2 1e16de4 1e16dee 1e16e1a 1e16e38 1e16e44 1e16f1e 1e16f54 1e16fae 1e16fdc 1e17082 1e17206 1e17246 1e17286 1e172b8 1e172fe 1e17340 1e17380 1e173cc 1e17418 1e17434 1e17582 1e175d8 1e175f0 1e17600 1e1769a 1e177f2 1e17822 1e17be6 1e17c38 1e17d38 1e180c8 1e18262 1e1826c 1e1844a 1e1845c 1e1851a 1e18574 1e18a32 1e1964a 1e1a44a 1e1e26e 1e1e286 1e1e292 1e1e29e 1e1e3c8 1e1e6fe 1e1e748 1e1f384 1e24312 1e2439c 1e24678 1e246be 1e24882 1e24886 1e249a0 1e249e0 1e24b90 1e24e52 1e24e64 1e2588c 1e25890 1e25a9c 1e25db6 1e25db8 1e25e8a 1e26206 1e26214 1e26502 1e2650a 1e266c2 1e26c6c 1e26cce 1e26cf4 1e26cf8 1e26cfc 1e26dcc 1e26dd4 1e26e62 1e270c4 1e2710a 1e27138 1e27204 1e27242 1e2728c 1e272e4 1e2730e 1e2737a 1e27602 1e276ca 1e278da 1e2793e 1e27950 1e27c62 1e2895c 1e2acb6 1e2ae9e 1e2d058 1e2d098 1e2d542 1e2d8a6 1e2d928 1e2dbec 1e2dbf2 1e2dca8 1e2dcdc 1e34f36 1e35398 1e3539a 1e353d6 1e35416 1e3548c 1e354a8 1e354c2 1e35580 1e35582 1e355b6 1e355de 1e3563c 1e356de 1e356f2 1e356fe 1e3574a 1e3619c 1e36294 1e362bc 2000040 2000058 20000a0 20000e2 200010a 2000114 20001a2 20001ca 2000212 2000226 20002be 20004c8 2000526 20007e6 2000896 2000a46 2001046 200149c 20014a6 20014ba 2001852 200186e 2001888 20018e0 20018e8 2001ab4 2001d84 2001d8c 2001dae 2001dc6 2001df4 2001e0a 2001e2c 2001e40 2001e6a 2001f42 2001f64 2001f7e 2002226 2002330 2002422 200248a 20024c6 2002566 20025dc 200268c 2002756 20028f6 2002958 20029cc 2002a1a 2002aca 2002b1a 2002b90 2002bbe 2002d10 2002d22 2002dca 2002de6 2002fa8 2003186 20031b8 20031de 2003232 2003324 2003330 2003382 2003486 2003536 2003542 200354e 21127a8 21127b0 21127b4 21127b8 21127c0 21127d8 ffe08458 ffe086dc ffe15e00
+top SFR reads: 1e3100=160798(40) 1e19dc=122940(0) 1e2000=21705(b401) 1e3e08=11876(10) 10f0f0=7059(0) 10f0f4=7059(249f00) 1e3e0c=3960(40) 100300=3385(1) 1e2f04=2050(90a8) 1e2f08=2050(800) 1e3600=2004(c1) 10f0ec=400(41) 1e0500=399(4019) 1e3604=399(0) 1e1c00=126(d001) 1e0044=102(5fb03026) 1e19ec=87(73000000) 1e1910=86(0) 1e1964=86(0) 1e3104=80(0) 1e5044=70(0) 1e0200=58(0) 1127b8=33(0) 1e5004=30(0) 101044=28(0)
+SFR writes: 132 distinct, flash writes 0
+final pc=365a sp=201000 steps=39999082 irq_entries=1625 exceptions=0

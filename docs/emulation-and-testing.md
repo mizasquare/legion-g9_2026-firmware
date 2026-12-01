@@ -78,3 +78,10 @@ before the first flash; the device step remains the only check for the stateful/
 
 Sources consulted: kagaimiq's JieLi CPU notes (pi32v2 = custom Blackfin-influenced core);
 Ghidra Debugger p-code emulation docs and `EmulatorHelper`; `angr/pypcode`; `kursh/ghidraemu`.
+
+## Hardware limit the emulator does not enforce
+
+The app arms a PC-range guard early in startup (0x1e0756a → 0x1e164c0 writes 0x1e00120 / 0x1e365f4 to
+SFRs 0x101070/0x101074, JieLi `pc_rang_limit`). On hardware, executing code at or above 0x1e365f4 (file
+0x3a5f4, the .data load image and the tail) faults; the emulator treats those SFRs as plain storage. All
+0.14 code is below the limit; any future code cave must be too.

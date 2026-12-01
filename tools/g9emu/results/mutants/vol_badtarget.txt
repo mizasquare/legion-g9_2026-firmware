@@ -1,0 +1,96 @@
+UART[1e200c]:  
+UART[1e200c]: [00:00:00.100]~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+UART[1e200c]: [00:00:00.100]         setup_arch May 13 2026 14:58:14 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.100]~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+UART[1e200c]: [00:00:00.100]~~~~~~~~~~~~~ chip id 0 ~~~~~~~~~~~~~
+UART[1e200c]: [00:00:00.100]power return
+UART[1e200c]: [00:00:00.100]power_reset_src: 0x0
+UART[1e200c]: [00:00:00.110]=================Version===============
+UART[1e200c]: [00:00:00.110]BTCTRLER-@20240223-$02e26c3
+UART[1e200c]: [00:00:00.110]UPDATE-@20221123-$330d72d
+UART[1e200c]: [00:00:00.110]=======================================
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110](error): <Error>: [SDFILE]sdfile get_vm_addr err!!!
+UART[1e200c]: 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110](error): <Error>: [CFG BIN]open mnt/sdfile/app/btif fail
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110]--func = vm_init--
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110](error): <Error>: [CFG BIN]open mnt/sdfile/app/cfg_tool.bin fail
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.110][Info]: [BOARD]Power init : ../../../../apps/hid/board/br23/board_ac6351d.c
+UART[1e200c]: [00:00:00.110]lsb 24000000
+UART[1e200c]: [00:00:00.110]add_sample 0xf
+UART[1e200c]: [00:00:00.110]add_sample 0x50000f
+UART[1e200c]: [00:00:00.110]add_sample 0x30000f
+UART[1e200c]: [00:00:00.110]vbg[0] = 0
+UART[1e200c]: [00:00:00.110]vbg[1] = 0
+UART[1e200c]: [00:00:00.120]vbg[2] = 0
+UART[1e200c]: [00:00:00.120]vbg[3] = 0
+UART[1e200c]: [00:00:00.120]vbg[4] = 0
+UART[1e200c]: [00:00:00.120]vbg[5] = 0
+UART[1e200c]: [00:00:00.120]vbg[6] = 0
+UART[1e200c]: [00:00:00.130]vbg[7] = 0
+UART[1e200c]: [00:00:00.130]vbg[8] = 0
+UART[1e200c]: [00:00:00.130]vbg[9] = 0
+UART[1e200c]: [00:00:00.130]vbg[10] = 0
+UART[1e200c]: [00:00:00.130]vbg[11] = 0
+UART[1e200c]: [00:00:00.130]vbg[12] = 0
+UART[1e200c]: [00:00:00.140]vbg[13] = 0
+UART[1e200c]: [00:00:00.140]vbg[14] = 0
+UART[1e200c]: [00:00:00.140]vbg[15] = 0
+UART[1e200c]: [00:00:00.140]vbg[16] = 0
+UART[1e200c]: [00:00:00.140]vbg[17] = 0
+UART[1e200c]: [00:00:00.150]vbg[18] = 0
+UART[1e200c]: [00:00:00.150]vbg[19] = 0
+UART[1e200c]: [00:00:00.150]vbg[20] = 0
+UART[1e200c]: [00:00:00.150]vbg[21] = 0
+UART[1e200c]: [00:00:00.150]vbg[22] = 0
+UART[1e200c]: [00:00:00.160]vbg[23] = 0
+UART[1e200c]: [00:00:00.160]vbg[24] = 0
+UART[1e200c]: [00:00:00.160]vbg[25] = 0
+UART[1e200c]: [00:00:00.160]vbg[26] = 0
+UART[1e200c]: [00:00:00.160]vbg[27] = 0
+UART[1e200c]: [00:00:00.170]vbg[28] = 0
+UART[1e200c]: [00:00:00.170]vbg[29] = 0
+UART[1e200c]: [00:00:00.170]vbg[30] = 0
+UART[1e200c]: [00:00:00.170]vbg[31] = 0
+UART[1e200c]: [00:00:00.170]LDOREF = 0
+UART[1e200c]: [00:00:00.210]vbat = 0 mv;  voltage: 31655090
+UART[1e200c]: [00:00:00.250]dtemp = 0 mv
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGread bt name err
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGbt name config:JL_HID_DEBUG
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Debug]: USER_CFGread rf err
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGrf config:10
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGwarning_tone_v:240 poweroff_tone_v:220
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.250][Info]: USER_CFGauto_off_time:0
+UART[1e200c]: 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.260](error): <Error>: [SYSCFG]key_mac all 0
+UART[1e200c]: 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.260](error): <Error>: [CFG BIN]open mnt/sdfile/app/btif fail
+UART[1e200c]: 
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.260](error): <Error>: [SYSCFG]key_mac all 0
+UART[1e200c]: 
+UART[1e200c]: [00:00:00.260][Info]: USER_CFGmac:
+UART[1e200c]: 
+UART[1e200c]: 00 00 00 00 00 00 
+UART[1e200c]: [00:00:00.260][Info]: [BOARD]zikway devices init...
+UART[1e200c]: [00:00:00.260]sys_clk=24000000
+UART[1e200c]: [00:00:00.260][33m[1mm_sub_mode = 0
+UART[1e200c]: [0m
+UART[1e200c]: [00:00:00.260]user VM read 0 ret=-250
+UART[1e200c]: [00:00:00.260]is_soft_reset = 0, 0
+UART[1e200c]: [00:00:00.260]user VM write 33 ret=-250
+UART[1e200c]: [00:00:00.300]key_pressed=0
+FAULT after 2503742 steps: at PC 0x01e19c0c: read 2 bytes at 0x00000001: unaligned access
+final pc=1e19c0c sp=200a88 steps=2503663 irq_entries=103 exceptions=0

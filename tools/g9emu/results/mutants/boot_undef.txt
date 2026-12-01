@@ -1,0 +1,2 @@
+FAULT after 16710 steps: unsupported instruction 0xffff at PC 0x01e07122
+final pc=1e07122 sp=4d34 steps=16710 irq_entries=0 exceptions=0
