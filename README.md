@@ -7,10 +7,14 @@ so the pad is more useful on Steam/handheld Linux and on Android without the Leg
 No firmware is stored in this repo. The build tool downloads the official Lenovo image, checks its
 hash, and applies only our patch bytes on top of it.
 
-> **Status: flashed to a physical pad and working** (2026-12-01, one device, via the PC flasher). The
-> final image is `legion-g9-2026_firmware_0.15.zip`. Every button and M function checked on the device
-> behaves as designed, idle sleep/wake included (see [On the device](#on-the-device)). On Android only
-> two of the four paddles are usable (a platform limit, explained there). Flashing is still the only step that can brick a pad; read
+> **Status: 0.15 flashed to a physical pad and working** (2026-12-01, one device, via the PC flasher).
+> Every button and M function checked on the device behaves as designed, idle sleep/wake included (see
+> [On the device](#on-the-device)). On Android only two of the four paddles are usable (a platform limit,
+> explained there). The current image is **`legion-g9-2026_firmware_0.18.zip`**: the same firmware with
+> the M layer moved from the d-pad to the face buttons (M + X/A/B/Y), so it works without letting go of
+> the right grip, M + Y as the Android notification shade and button 19 on M + Start. 0.18 is checked
+> statically and in the emulator, **not yet on the device**.
+> Flashing is still the only step that can brick a pad; read
 > [docs/recovery.md](docs/recovery.md) and keep a recovery rig ready before you flash.
 > **Only for the G9 2026** (`3537:1136`): do not flash it on a 2025 G9 or a G9 Wuji.
 
@@ -32,13 +36,24 @@ the controller's macro/remap recording.
 
 | press | does |
 |---|---|
-| M + d-pad Left / Down / Right | Android **Back** / **Home** / **Recent apps** |
-| M + d-pad Up | HID **button 19** (Steam Quick Access) |
+| M + X / A / B (left / bottom / right face button) | Android **Back** / **Home** / **Recent apps** |
+| M + Y (top face button) | Android **notification shade** (HID consumer 0x2A2, see below) |
+| M + Start | HID **button 19** (Steam Quick Access) |
 | M double-press (hold) | **screenshot** — kept from stock |
 | everything else M did | removed (turbo, LED adjust, vibration step, quick-trigger, profile toggle) |
 
-While M is held, the d-pad is taken out of the gamepad report, so these never leak as stick/hat input.
-The other buttons and the sticks keep working while M is held (stock froze the whole gamepad report).
+M is on the left grip and the layer is on the right-hand face buttons, so it works with both hands on
+the grips. While M is held, A/B/X/Y and Start are taken out of the gamepad report, so these never leak as
+game input; a chord of two face buttons does nothing. The d-pad, the other buttons and the sticks keep
+working while M is held (stock froze the whole gamepad report). (0.15 had this layer on the d-pad:
+M + d-pad Left/Down/Right/Up. Both thumbs then had to be on the left side, which is awkward in practice.
+0.17 had button 19 on M + Y.)
+
+M + Y sends HID consumer usage 0x2A2 (AC Desktop Show All Applications). Linux turns it into
+`KEY_ALL_APPLICATIONS` (204), and AOSP `Generic.kl` maps key 204 to `NOTIFICATION`, which toggles the
+notification shade. The same `Generic.kl` also has a fallback rule that maps usage 0x0c02A2 to
+`ALL_APPS`; if that rule wins on a given phone, M + Y opens the app list instead. Not yet tried on a
+device.
 
 Details and the exact patch sites are in each patch's design note:
 [patches/paddles2026/DESIGN.txt](patches/paddles2026/DESIGN.txt),
@@ -50,10 +65,10 @@ Needs a real Python 3 (on Windows use `py -3`; the `python` on PATH may be the S
 
 ```sh
 py -3 tools/g9fw2026.py fetch                      # official legion-g9-2026_firmware_0.10.zip, hash checked
-py -3 tools/g9fw2026.py build legion-g9-2026_firmware_0.10.zip 0.15 \
+py -3 tools/g9fw2026.py build legion-g9-2026_firmware_0.10.zip 0.18 \
         patches/paddles2026/edits.txt patches/homem2026/edits.txt
-# -> legion-g9-2026_firmware_0.15.zip
-#    ota.bin sha256 e071ab9cc8a5095252693fa5949b868838606627de5d5e1a5f6ce2ca6b64d652
+# -> legion-g9-2026_firmware_0.18.zip
+#    ota.bin sha256 490e71bdb29e52b224cce9768774c7ffc3d40cf51daaaa4910f48aaad57b58be
 ```
 
 To go back to stock, repackage the official image under a higher version the app will accept:
@@ -71,7 +86,7 @@ touched, so a patched app can never hard-brick the pad (MaskROM stays reachable)
 Two routes, both over USB-C:
 
 - **Legion Android app** (`com.legion.xtouch`): put the zip in `Download/legion`, open the app, firmware
-  update → **Local file**. The app only flashes a version above the installed one; 0.15 > 0.10 works.
+  update → **Local file**. The app only flashes a version above the installed one; 0.18 > 0.10 works.
 - **PC flasher** — [`tools/g9flash.py`](tools/g9flash.py), no phone needed. It drives the JieLi
   bootloader over USB-HID directly, writes the header block last so an interrupted flash stays
   recoverable, and refuses non-stock loader zones. Protocol and safety rules:
@@ -80,11 +95,11 @@ Two routes, both over USB-C:
 
   ```sh
   py -3 -I tools/g9flash.py switch --yes                                 # app -> bootloader (3537:2003)
-  py -3 -I tools/g9flash.py flash legion-g9-2026_firmware_0.15.zip       # check the zone line, type YES
+  py -3 -I tools/g9flash.py flash legion-g9-2026_firmware_0.18.zip       # check the zone line, type YES
   ```
 
   A pad still on the factory 0.08 firmware differs from 0.10 in almost every block, so expect ~56 of
-  59 blocks to be rewritten (only ~5 from 0.10).
+  59 blocks to be rewritten (~5 from 0.10, 3 from 0.15).
 
 The firmware's version byte is unchanged, so after flashing, the Legion app reports the pad as **0.10**.
 
@@ -120,12 +135,16 @@ its HID reports on a PC:
 | M double-press | screenshot chord (Vol- + Power), as stock |
 
 On an Android tablet: M + d-pad gives Back / Home / Recent apps as intended, and idle sleep and wake-up
-work as on stock.
+work as on stock. In use, M + d-pad turned out awkward (M and the d-pad are both on the left), so 0.17
+moves the layer to M + X/A/B/Y. Only the layer code changed (the same send path, now testing the face
+buttons). 0.18 adds M + Y = notification shade (one more consumer bit, made room for by dropping two
+redundant items from the report descriptor; total length unchanged) and moves button 19 to M + Start.
+The table above is for 0.15; 0.17/0.18's face-button layer is checked only in the emulator so far.
 
 **Android limit:** Android names only HID gamepad buttons 1-15. The kernel turns buttons 17-20 into
 `BTN_TRIGGER_HAPPY*`, which AOSP `Generic.kl` does not map, so apps get keycode 0 ("Btn0" in Steam).
 Two paddles (buttons 3 / 6 → `BUTTON_C` / `BUTTON_Z`) work on Android. The other two (buttons 17 / 18)
-and M + Up (button 19) do not. They are only usable where the raw HID report is read, such as Steam on
+and button 19 (M + Start; M + Y in 0.17, M + Up in 0.15) do not. They are only usable where the raw HID report is read, such as Steam on
 a PC or on Linux. Android has no other free gamepad keycode, so this cannot be fixed in the firmware.
 
 ## Internals

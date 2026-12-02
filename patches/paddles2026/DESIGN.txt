@@ -8,9 +8,12 @@ FINAL DESIGN (all verified against the 2026 image)
   .ph   @0x1e1d2aa  goto hk   (displaces b[sp+5]=r0, byte-identical to 2025) ; HAT_RET 0x1e1d2ae
   .mrec @0x1e1a1ea  goto 0x1e1a1f0 (the 6-byte "if M goto remap-record"; 2 leftover bytes unreachable)
   .desc @0x1e324d5  22 bytes, same as 2025 (4 padding bits -> HID buttons 17-20; report stays 10 bytes)
+                    Since 0.18 at 0x1e324d2: homem2026 .rd1 shortens the sticks/hat items in front of
+                    it by 3 bytes to fit consumer 0x2A2, so the two patches are built together.
   .pcave@0x1e1a3f2  pd (30B) + hk (46B) = 76B, in an 88-byte dead block (see CAVE)
-                    hk (updated): button 19 = M + d-pad exactly Up (not M alone); see
-                    patches/homem2026/DESIGN.txt. The 0.12 numbers below are for the older hk.
+                    hk (updated): button 19 = M + Start (0.18; M + Y in 0.17, M + d-pad Up in
+                    0.15; never M alone); pd + hk = 74 bytes. See patches/homem2026/DESIGN.txt.
+                    The 0.12 numbers below are for the older hk.
   RAW word = 0x64b0 : paddles bits 23-26 (mask 0x7800000 present in 2026), M bit 30.
     Cross-check: 2025 glue r14=0x5ea0, r14+1424=0x6430 (author's documented RAW);
                  2026 glue r14=0x5f20, r14+1424=0x64b0. Same code/offset, global struct moved +0x80.
@@ -50,13 +53,15 @@ BUILD (tools/g9fw2026.py build legion-g9-2026_firmware_0.10.zip 0.12 patches/pad
 
 ON THE DEVICE (in 0.15 with homem2026, flashed 2026-12-01)
   Gamepad descriptor shows buttons 17-20 in place of the padding; the four paddles report as buttons
-  6, 3, 17, 18 one at a time (0x64b0 holds live paddle bits); M + d-pad Up reports button 19.
+  6, 3, 17, 18 one at a time (0x64b0 holds live paddle bits); M + d-pad Up reports button 19 (0.15;
+  0.17 moves it to M + Y, 0.18 to M + Start; neither on the device yet). Paddles are unchanged.
   Android: buttons 3/6 arrive as BUTTON_C/BUTTON_Z and Steam takes them as back paddles; buttons
   17/18 (L5/R5) arrive as keycode 0 ("Btn0"). Linux hid-input maps gamepad buttons above 16 to
-  BTN_TRIGGER_HAPPY, which AOSP Generic.kl does not map; button 19 (M + Up) gets the same treatment.
+  BTN_TRIGGER_HAPPY, which AOSP Generic.kl does not map; button 19 gets the same treatment.
   C and Z were the only free named gamepad keys, so this is a platform limit; accepted as is.
-  Back to stock: legion-g9-2026_firmware_0.16.zip (official 0.10 renamed above every patched build, so
-  the app accepts it whichever version it believes is installed), or MaskROM USB-key rig (FTDI/RP2040) if a pad ever boot-loops.
+  Back to stock: legion-g9-2026_firmware_0.16.zip (official 0.10 under another name; the app reads
+  every patched build as 0.10, since the version byte is unchanged, so any version above 0.10 is
+  accepted; the PC flasher ignores the name), or MaskROM USB-key rig (FTDI/RP2040) if a pad ever boot-loops.
 
 FUTURE REUSE
   The same "dead code we create" trick gives room for the M-remap patch: the M+key combo bodies in the

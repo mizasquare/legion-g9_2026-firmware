@@ -1,15 +1,21 @@
-Home/M patch — 2026 (legion-g9-2026 0.10)   STATUS: built (with paddles2026) as
-legion-g9-2026_firmware_0.15.zip, statically verified, emulated, FLASHED and checked on the device
-(2026-12-01; see ON THE DEVICE at the end)
-  zip sha256    134759e371bfdcce9489468a61b3526ecdc6771bd7a3d7bbad7b22ae701b6870
-  ota.bin sha256 e071ab9cc8a5095252693fa5949b868838606627de5d5e1a5f6ce2ca6b64d652
-  301 plaintext bytes changed vs stock 0.10; loader zone unchanged.
-  (0.14 = the same without .m9/.m10, ota.bin ddc96d64...; superseded: M + d-pad Up never reached the
+Home/M patch — 2026 (legion-g9-2026 0.10)   STATUS: current build (with paddles2026)
+legion-g9-2026_firmware_0.18.zip, statically verified and emulated, NOT YET FLASHED.
+  zip sha256    524979b094bca346735d8242d2dcca6ae14689aad0b37f30a15c7402c04c2bd50
+  ota.bin sha256 490e71bdb29e52b224cce9768774c7ffc3d40cf51daaaa4910f48aaad57b58be
+  0.18 = 0.17 + M + Y = notification shade (consumer 0x2A2) and button 19 moved to M + Start
+  (see 0.18 below). 0.17 (ota.bin 7a3527f8..., not flashed) = 0.15 with the M layer on the face
+  buttons (.nav and paddles2026 hk only; see M LAYER 0.17).
+  0.15 (ota.bin e071ab9c..., M layer on the d-pad) was FLASHED and checked on the device (2026-12-01;
+  see ON THE DEVICE at the end).
+  (0.14 = 0.15 without .m9/.m10, ota.bin ddc96d64...; superseded: M + d-pad Up never reached the
    host and M + right stick still changed the LED colour, see .m9/.m10.)
 USER SPEC (decided): Home = plain gamepad button (BTN13) always; all stock M functions removed except
-M double-press screenshot; M + d-pad Left/Down/Right = Android Back/Home/Recent; M + d-pad Up = HID
-button 19 (Steam Quick Access); paddles = independent buttons (paddles2026).
-Applies on top of patches/paddles2026 (no overlapping bytes). Addresses are vaddr; file = vaddr - 0x1dfc000.
+M double-press screenshot; M + X/A/B = Android Back/Home/Recent; M + Y = Android notification shade
+(0.18); M + Start = HID button 19 (Steam Quick Access; M + Y in 0.17); paddles = independent buttons
+(paddles2026). (Until 0.15: M + d-pad Left/Down/Right/Up. On the device that needed both thumbs on the
+left side, M and the d-pad both being on the left; moved 2026-12-02.)
+Applies on top of patches/paddles2026 (no overlapping bytes; since 0.18 the report descriptor is split
+between the two, so build them together). Addresses are vaddr; file = vaddr - 0x1dfc000.
 
 RAW BUTTON WORD (glue copy at [sp+4], key-handler masks [0x5f20+224 pressed / 232 long / 236 / 252 double])
   A0 B1 X3 Y4 L1=6 R1=7 R2=8 L2=9 Select10 Start11 Home12 L3=13 R3=14 (15 = HID button 16)
@@ -17,9 +23,17 @@ RAW BUTTON WORD (glue copy at [sp+4], key-handler masks [0x5f20+224 pressed / 23
   paddles 23-26, M 30.  HID report ID 1 buttons 1-16 = mapped-word bits 0-15 (identity by default).
 
 CONSUMER REPORT ID 3 (if0 collection 2), after .cdesc:
-  bit0 Vol-  bit1 Vol+  bit2 Power  bit3 AC Home (0x223)  bit4 AC Back (0x224)  bit5 0x29F  bits6-7 pad
+  bit0 Vol-  bit1 Vol+  bit2 Power  bit3 AC Home (0x223)  bit4 AC Back (0x224)  bit5 0x29F
+  bit6 0x2A2 (0.18)  bit7 pad
   0x29F = AC Desktop Show All Windows -> Linux KEY_SCALE(120) -> Android RECENT_APPS
-  (AOSP Generic.kl also has `key usage 0x0c029F RECENT_APPS`). Stock sends kept as-is:
+  (AOSP Generic.kl also has `key usage 0x0c029F RECENT_APPS`).
+  0x2A2 = AC Desktop Show All Applications -> Linux KEY_ALL_APPLICATIONS(204) (hid-input.c
+  `case 0x2a2`) -> Generic.kl `key 204 NOTIFICATION` -> PhoneWindowManager toggleNotificationPanel()
+  on key-up. Generic.kl also has `key usage 0x0c02A2 ALL_APPS FALLBACK_USAGE_MAPPING`; which rule wins
+  was not confirmed from source (the name suggests the usage rule is only a fallback for kernels that
+  do not map 0x2A2). Worst case M + Y opens the all-apps list. Check on the device.
+  Vol- and Power are still needed (M double-press screenshot 03 05), so no consumer bit was freed.
+  Stock sends kept as-is:
   03 01 Vol-, 03 02 Vol+, 03 05 Vol-+Power (= Android screenshot chord), 03 08 AC Home, 03 00 release.
 
 STOCK BEHAVIOUR FOUND
@@ -64,16 +78,24 @@ PATCH CONTENTS (homem2026.s / .ld -> edits.txt)
                                              host; M + other buttons / sticks are now reported normally
   .m10  0x1e1da8e  goto 0x1e1dbc2            M + right stick hue never runs (stock "not M" target, same
                                              displacement)
-  .nav  0x1e1e03c  118 bytes in the 192-byte stock Home double-tap block (its only entry is the
-        code right before it; verified). In USB modes 7/11: if M held, d-pad Left/Down/Right ->
-        consumer AC Back / AC Home / Recent apps (exact bit match, diagonals ignored), and the d-pad
-        is removed from the gamepad report while M is held. Sends 03 <bits> 00 through the stock send
-        function 0x1e180c8 only when the bits change (state in b[0x5f20+56], the stock toggle byte),
-        sets h[0x5f20+984] = 3 (mode 7) / 5 like the stock block, returns to 0x1e1e0fc.
-        Bytes 0x1e1e0b2..0x1e1e0fb keep stale stock code and are unreachable.
-  .cdesc 0x1e324eb 52 bytes: triggers item + consumer collection. Adds AC Back + 0x29F; dropped three
-        redundant items (triggers' Logical Min 0, consumer's Logical Min 0, padding's Report Size 1;
-        all already in effect) so the 127-byte report descriptor keeps its length.
+  .nav  0x1e1e03c  118 bytes (0.18; 106 in 0.17, 118 in 0.15) in the 192-byte stock Home double-tap
+        block (its only entry is the code right before it; verified). In USB modes 7/11: if M held,
+        face button X / A / B / Y -> consumer AC Back / AC Home / Recent apps / 0x2A2 (exact match on
+        A|B|X|Y = 0x1B, so two face buttons together do nothing), and A/B/X/Y and Start are removed
+        from the gamepad report while M is held (r0 &= ~0x1B, then Start bit 11 cleared with an
+        insert of 0: ~0x81B does not fit the AND immediate). Sends 03 <bits> 00 through the stock
+        send function 0x1e180c8 only when the bits change (state in b[0x5f20+56], the stock toggle
+        byte), sets h[0x5f20+984] = 3 (mode 7) / 5 like the stock block, returns to 0x1e1e0fc.
+        Bytes 0x1e1e0b2..0x1e1e0fb keep stale code (older nav tails + stock) and are unreachable.
+  .rd1  0x1e324a8  42 bytes (0.18): the sticks + hat items after "Gamepad, Report ID 1", 3 bytes
+        shorter, same fields: dropped the second Usage Page Generic Desktop and the hat's Logical
+        Min 0 (both already in effect), hat Logical Max 7 written as 26 07 00 to land on exactly -3.
+        The 127-byte descriptor is followed directly by log strings (0x1e3251f "\x1b[32m..."), so it
+        cannot grow; paddles2026 .desc moves 3 bytes earlier (0x1e324d5 -> 0x1e324d2) to match.
+  .cdesc 0x1e324e8 (0x1e324eb until 0.17) 55 bytes: triggers item + consumer collection. Adds AC
+        Back + 0x29F (+ 0x2A2 in 0.18); dropped three redundant items (triggers' Logical Min 0,
+        consumer's Logical Min 0, padding's Report Size 1; all already in effect). Total descriptor
+        length stays 127 (HID descriptors at 0x1e321da / 0x1e32e08 unchanged).
 
 VERIFIED (static, on legion-g9-2026_firmware_0.13.zip = stock + paddles2026 + homem2026)
   - loader zone unchanged; 277 plaintext bytes changed, only at the patch sites
@@ -93,18 +115,42 @@ HOME "PURE GAMEPAD" (user chose this; in 0.14)
   Still stock: Select+Start+Home long and R1+Home in the first 2-3 s after boot (rare, firmware-side
   functions; Home is now also reported to the host while doing them).
 
-BUTTON 19 = M + d-pad Up (user chose this; lives in paddles2026 hk, 0x1e1a426..0x1e1a435)
-  hk reads the live RAW word 0x64b0: if d-pad nibble (bits 16-19) == 1 (Up only), button 19 = M bit.
-  M alone is no longer reported. Because .nav hides the d-pad while M is held (modes 7/11), M + Up
-  reaches the host as button 19 only. This needs .m9: without it the stock M gate stops every gamepad
-  report while M is held (0.14). Emulator (tools/g9emu/mcases.sh, pressed word forced to M): 0.14 sends
-  no gamepad report in any case, 0.15 sends M + Up as hat byte 0x4f (button 19). (In a paddles-only build without homem2026, M + Up would also
-  send d-pad Up.)
-  Verified in 0.14: `r2 = uextra(r1, p:16, l:4); if (r2 != 1) goto hk_out; r2 = uextra(r1, p:30, l:1);
-  r0 <= insert(r2, p:6, l:1)`, exit goto -> 0x1e1d2ae; pd+hk = 76 of the 88 dead bytes.
+BUTTON 19 = M + Start (0.18; M + Y in 0.17, M + d-pad Up until 0.15; paddles2026 hk 0x1e1a426..)
+  hk reads the live RAW word 0x64b0: if M (bit 30) is set, button 19 = Start bit (11).
+  M alone is not reported. Because .nav hides Start (and A/B/X/Y) while M is held (modes 7/11),
+  M + Start reaches the host as button 19 only. This needs .m9: without it the stock M gate stops every
+  gamepad report while M is held (0.14). Stock M + Start (vibration +1) is already removed by .m6;
+  Select + Start (USB mode cycle) does not involve M.
+  Verified in 0.18: `r2 = uextra(r1, p:30, l:1); if (r2 == 0) goto hk_out (-> 0x1e1a434);
+  r2 = uextra(r1, p:11, l:1); r0 <= insert(r2, p:6, l:1)`, exit goto -> 0x1e1d2ae; pd+hk = 74 of the
+  88 dead bytes.
+
+M LAYER 0.17 (built 2026-12-02; checked statically and in the emulator, not yet on the device)
+  Changed vs 0.15: only .nav and paddles2026 hk (the plaintext diff is 0x1e1a426..0x1e1a42d and
+  0x1e1e046..0x1e1e0b1). Re-disassembled: nav branches -> nmode 0x1e1e048 / nsend 0x1e1e068 / n1-n3 /
+  ndone 0x1e1e0a2, call -> 0x1e180c8, exit -> 0x1e1e0fc; `r0 = r0 & 0xFFFFFFE4` clears A/B/X/Y.
+  Emulator (tools/g9emu/mcases.sh, pressed word forced to M, 0.14 / 0.15 / 0.17, no faults), 0.17:
+    M+X / M+A / M+B -> 03 10 / 03 08 / 03 20, then 03 00 on release; face byte 0 while M is held
+    M+Y -> hat byte 0x4f (button 19 only); M+X+A -> no consumer send, face byte 0
+    M + d-pad Left / Up -> plain hat 06 / 00 (d-pad no longer part of the layer, no button 19)
+    X+A without M -> 09 as before; mode 11 M+X -> 03 10, 03 00
+  PC flasher dry run 0.15 -> 0.17: 2 of 59 blocks, 0 unsafe power-cut states.
+  Stock M + A/B/X/Y functions (turbo .m2, M+A long .m4) were already removed, so nothing else in the
+  firmware reacts to these chords.
+
+0.18 (built 2026-12-02; checked statically and in the emulator, not yet on the device)
+  Plaintext diff vs 0.17: hk 0x1e1a426..0x1e1a43d, .nav 0x1e1e046..0x1e1e0b1, report descriptor
+  0x1e324a8..0x1e3251b (only). 351 bytes changed vs stock in 27 blocks.
+  Re-disassembled nav: nmode 0x1e1e048, n1-n3/n5 chain, nsend 0x1e1e074, ndone 0x1e1e0ae, call ->
+  0x1e180c8, exit -> 0x1e1e0fc. hk/pd branch targets as in BUTTON 19 above; hooks .pb/.ph unchanged.
+  hidtools parses the 127-byte descriptor: report 1 = 10 bytes (same fields), report 3 = 2 bytes;
+  03 05 / 08 / 10 / 20 unchanged, 03 40 = usage 0x0c02a2.
+  Emulator (mcases.sh, 0.14 / 0.15 / 0.17 / 0.18, no faults), 0.18: M+X/A/B as 0.17; M+Y -> 03 40 then
+  03 00 (no button 19); M+Start -> hat 0x4f, Start hidden; Start alone -> Start reported.
+  PC flasher dry run 0.15 -> 0.18: 3 of 59 blocks, 4 erases, 400 writes, 0 unsafe power-cut states.
 
 ON THE DEVICE (0.15 flashed 2026-12-01 with tools/g9flash.py over the factory 0.08; HID reports read
-on Windows, if0)
+on Windows, if0. This is the d-pad layer; 0.17's face-button layer is not on the device yet)
   - descriptors: consumer collection = Vol-, Vol+, Power, AC Home, AC Back (0x224), 0x29F (.cdesc live)
   - Home alone -> BTN13 immediately (.h2); Home + A -> BTN1 + BTN13 (.h3)
   - M + Left / Down / Right -> 03 10 / 03 08 / 03 20, each followed by 03 00; no hat change (.nav)

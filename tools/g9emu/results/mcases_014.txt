@@ -33,3 +33,17 @@ CASE M+Left/m11     mode=11 raw=40040000 calls=2 -> 2 sends | sites
      send(h=62f0, len=3) = [03 00 00]
 CASE Home/m11       mode=11 raw=00001000 calls=3 -> 0 sends | sites 
 CASE M+Left/m4      mode=4 raw=40040000 calls=1 -> 0 sends | sites 
+CASE M+X            mode=7 raw=40000008 calls=3 -> 0 sends | sites 
+CASE M+A2           mode=7 raw=40000001 calls=3 -> 0 sends | sites 
+CASE M+B            mode=7 raw=40000002 calls=3 -> 0 sends | sites 
+CASE M+Y            mode=7 raw=40000010 calls=2 -> 0 sends | sites 
+CASE M+X+A          mode=7 raw=40000009 calls=2 -> 0 sends | sites 
+CASE M+Left2        mode=7 raw=40040000 calls=2 -> 2 sends | sites 
+     send(h=62f0, len=3) = [03 10 00]
+     send(h=62f0, len=3) = [03 00 00]
+CASE X+A            mode=7 raw=00000009 calls=1 -> 0 sends | sites 
+CASE M+X/m11        mode=11 raw=40000008 calls=2 -> 0 sends | sites 
+CASE M+Y2           mode=7 raw=40000010 calls=3 -> 0 sends | sites 
+CASE M+Start        mode=7 raw=40000800 calls=2 -> 0 sends | sites 
+CASE Start          mode=7 raw=00000800 calls=1 -> 0 sends | sites 
+CASE M+Start/m11    mode=11 raw=40000800 calls=2 -> 0 sends | sites 

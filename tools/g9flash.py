@@ -49,7 +49,10 @@ APP_HEAD = bytes.fromhex('bf0e969a2307cd7a27213c5f3da29a174f2cc80ec317aff5771987
 KNOWN_IMAGES = {
     '3b3f0b6ebd3a54af29b8454487606046439f157430dc3fd9da4e8d188651957d': 'official 0.10 (stock)',
     'ddc96d641bcd66fa5815cec88c7ed3416375bbe49ac6ce9f1882561a1bb00e91': '0.14 (paddles2026 + homem2026, superseded)',
-    'e071ab9cc8a5095252693fa5949b868838606627de5d5e1a5f6ce2ca6b64d652': '0.15 (paddles2026 + homem2026 incl. m9/m10)',
+    'e071ab9cc8a5095252693fa5949b868838606627de5d5e1a5f6ce2ca6b64d652': '0.15 (paddles2026 + homem2026 incl. m9/m10, M + d-pad)',
+    '7a3527f8a2fa7dd3cf67f27c4ee4483e55ce92527d53c9e745593890016e93fd': '0.17 (paddles2026 + homem2026, M + X/A/B/Y)',
+    '490e71bdb29e52b224cce9768774c7ffc3d40cf51daaaa4910f48aaad57b58be':
+        '0.18 (paddles2026 + homem2026, M + Y notification shade, M + Start button 19)',
 }
 
 

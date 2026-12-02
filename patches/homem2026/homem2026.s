@@ -3,7 +3,9 @@
 /* RAW button word layout (verified): A0 B1 X3 Y4 L1=6 R1=7 R2=8 L2=9 Select10 Start11 Home12     */
 /* L3=13 R3=14, d-pad Up16 Down17 Left18 Right19, paddles 23-26, M 30.                            */
 /* Consumer report ID 3 (after .cdesc): b0 Vol-, b1 Vol+, b2 Power, b3 AC Home, b4 AC Back,        */
-/* b5 Recent apps (AC Desktop Show All Applications, Android RECENT_APPS).                       */
+/* b5 0x29F AC Desktop Show All Windows (Linux KEY_SCALE -> Android RECENT_APPS),                 */
+/* b6 0x2A2 AC Desktop Show All Applications (Linux KEY_ALL_APPLICATIONS = 204 -> Android         */
+/* Generic.kl "key 204 NOTIFICATION": toggles the notification shade on key-up).                  */
 
 	.set SEND,       0x1e180c8	/* HID report send (handle, buf, len) */
 	.set NAV_RET,    0x1e1e0fc	/* glue: continues after the old Home double-tap block */
@@ -87,7 +89,7 @@
 /* @0x1e1d368 (glue). Stock: if (pressed[] & M) goto set b[r14+636] = 1 (+ timestamp); the flag   */
 /* stays set until ~200 after M is released, and while it is set 0x1e1e110 returns before the    */
 /* report builder unless bit 15 (mode-4 BTN16) is set: the gamepad report is frozen while M is   */
-/* held. That also swallowed button 19 (M + d-pad Up, built inside the builder). Now the flag is  */
+/* held. That also swallowed button 19 (M + Start, built inside the builder). Now the flag is         */
 /* never set (its only reader is 0x1e1e114), so gamepad reports keep flowing while M is held.     */
 	nop
 	nop
@@ -98,7 +100,7 @@
 /* Now always skipped (same displacement as the stock branch).                                   */
 	goto HUE_NO
 
-/* ---------------- M + d-pad navigation ---------------- */
+/* ---------------- M + face-button navigation ---------------- */
 
 	.section .nav,"ax"
 /* @0x1e1e03c (glue): replaces the stock Home double-tap -> consumer AC Home block              */
@@ -106,6 +108,8 @@
 /* In: [sp+4] = RAW button copy that later goes to the mapper/report builder, r4 = USB mode,     */
 /* r14 = 0x5f20 state block. Clobbers r0-r3, r5 (the stock block clobbered the same).           */
 /* b[r14+56] = consumer bits last sent by this block (stock used it as the AC Home toggle).      */
+/* The layer sits on the right-hand face buttons (Xbox layout: X left, A bottom, B right, Y top) */
+/* so it can be used without letting go of the right grip; the d-pad is not touched.             */
 nav:	r0 = [sp+4]
 	r1 = 0
 	/* report 3 only exists in the Legion-HID modes 7/11 */
@@ -113,22 +117,26 @@ nav:	r0 = [sp+4]
 	if (r4 != 7) goto ndone
 	/* M not held: release whatever we held */
 nmode:	if ((r0 & 0x40000000) == 0) goto nsend
-	/* d-pad bits, exact match so diagonals do nothing */
-	r2 = r0 & 0xF0000
-	/* Left  -> AC Back */
-	r3 = 0x40000
-	if (r2 != r3) goto n1
+	/* face buttons A0 B1 X3 Y4, exact match so chords of two face buttons do nothing */
+	/* (r1 bits: X AC Back 16, A AC Home 8, B Recent 32, Y notification shade 64)    */
+	r2 = r0 & 0x1B
+	/* X -> AC Back */
+	if (r2 != 8) goto n1
 	r1 = 16
-	/* Down  -> AC Home */
-n1:	r3 = 0x20000
-	if (r2 != r3) goto n2
+	/* A -> AC Home */
+n1:	if (r2 != 1) goto n2
 	r1 = 8
-	/* Right -> Recent apps */
-n2:	r3 = 0x80000
-	if (r2 != r3) goto n3
+	/* B -> Recent apps */
+n2:	if (r2 != 2) goto n3
 	r1 = 32
-	/* while M is held the d-pad belongs to this layer */
-n3:	r0 = r0 & 0xFFF0FFFF
+	/* Y -> 0x2A2 (Android notification shade) */
+n3:	if (r2 != 16) goto n5
+	r1 = 64
+	/* while M is held A/B/X/Y and Start belong to this layer (M + Start = button 19, built by */
+	/* paddles2026 hk from the live RAW word, so hiding Start here does not affect it)          */
+n5:	r0 = r0 & 0xFFFFFFE4
+	r2 = 0
+	r0 <= insert(r2, p:11, l:1)
 	[sp+4] = r0
 nsend:	r2 = b[r14+56] (u)
 	if (r1 == r2) goto ndone
@@ -154,12 +162,29 @@ ndone:	goto NAV_RET
 
 /* ---------------- consumer report descriptor ---------------- */
 
+/* The 127-byte report descriptor (0x1e324a0..0x1e3251e) is followed directly by log strings, so it */
+/* cannot grow. 0.18 frees 3 bytes in front of the paddles2026 buttons (.rd1) and uses them for     */
+/* 0x2A2 at the end (.cdesc). paddles2026 .desc moves 3 bytes earlier (0x1e324d2) to match, so the  */
+/* two patches must be built together (they always are). Total length stays 127 (HID descriptors    */
+/* 0x1e321da / 0x1e32e08 unchanged).                                                                */
+
+	.section .rd1,"a"
+/* @0x1e324a8, after "Gamepad, Report ID 1": sticks + hat, 45 -> 42 bytes, same fields. Dropped the */
+/* second Usage Page Generic Desktop (already in effect) and the hat's Logical Min 0 (set by the     */
+/* sticks); the hat's Logical Max 7 is written in the 2-byte form (26 07 00) to land on exactly -3.  */
+	.byte 0x09, 0x01, 0xa1, 0x00, 0x09, 0x30, 0x09, 0x31, 0x09, 0x32, 0x09, 0x35
+	.byte 0x15, 0x00, 0x26, 0xff, 0x00, 0x75, 0x08, 0x95, 0x04, 0x81, 0x02, 0xc0
+	.byte 0x09, 0x39, 0x26, 0x07, 0x00, 0x35, 0x00, 0x46, 0x3b, 0x01, 0x65, 0x14
+	.byte 0x75, 0x04, 0x95, 0x01, 0x81, 0x42
+
 	.section .cdesc,"a"
-/* @0x1e324eb: the triggers item + the whole consumer collection (52 bytes, same length).      */
+/* @0x1e324e8 (0x1e324eb before 0.18): the triggers item + the whole consumer collection, 55 bytes. */
 /* Dropped 3 redundant items (triggers' Logical Min 0, consumer's Logical Min 0 and the padding's */
-/* Report Size 1; all already in effect) to make room for AC Back (0x224) and 0x29F.             */
+/* Report Size 1; all already in effect) to make room for AC Back (0x224) and 0x29F; 0.18 adds     */
+/* 0x2A2 as bit 6 (7 bits + 1 padding bit, report 3 stays 2 bytes).                              */
 	.byte 0x05, 0x02, 0x26, 0xff, 0x00, 0x09, 0xc4, 0x09, 0xc5, 0x95, 0x02, 0x75, 0x08, 0x81, 0x02, 0xc0
 	.byte 0x05, 0x0c, 0x09, 0x01, 0xa1, 0x01, 0x85, 0x03
 	.byte 0x09, 0xea, 0x09, 0xe9, 0x09, 0x30, 0x0a, 0x23, 0x02, 0x0a, 0x24, 0x02, 0x0a, 0x9f, 0x02
-	.byte 0x75, 0x01, 0x95, 0x06, 0x25, 0x01, 0x81, 0x02
-	.byte 0x95, 0x02, 0x81, 0x01, 0xc0
+	.byte 0x0a, 0xa2, 0x02
+	.byte 0x75, 0x01, 0x95, 0x07, 0x25, 0x01, 0x81, 0x02
+	.byte 0x95, 0x01, 0x81, 0x01, 0xc0

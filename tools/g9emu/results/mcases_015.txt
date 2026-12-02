@@ -60,3 +60,39 @@ CASE M+Left/m11     mode=11 raw=40040000 calls=2 -> 2 sends | sites
 CASE Home/m11       mode=11 raw=00001000 calls=3 -> 0 sends | sites 
 CASE M+Left/m4      mode=4 raw=40040000 calls=1 -> 1 sends | sites 
      send(h=62f0, len=64) = [01 80 7f 80 7f 00 ff 01 06 08 00 00 01 00 42 f4]
+CASE M+X            mode=7 raw=40000008 calls=3 -> 3 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 08 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 08 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+A2           mode=7 raw=40000001 calls=3 -> 3 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 01 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 01 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+B            mode=7 raw=40000002 calls=3 -> 3 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 02 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 02 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+Y            mode=7 raw=40000010 calls=2 -> 2 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 10 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+X+A          mode=7 raw=40000009 calls=2 -> 2 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 09 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+Left2        mode=7 raw=40040000 calls=2 -> 4 sends | sites 
+     send(h=62f0, len=3) = [03 10 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+     send(h=62f0, len=3) = [03 00 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE X+A            mode=7 raw=00000009 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 09 02 ff 00]
+CASE M+X/m11        mode=11 raw=40000008 calls=2 -> 0 sends | sites 
+CASE M+Y2           mode=7 raw=40000010 calls=3 -> 3 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 10 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 10 02 ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE M+Start        mode=7 raw=40000800 calls=2 -> 2 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 0a ff 00]
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 02 ff 00]
+CASE Start          mode=7 raw=00000800 calls=1 -> 1 sends | sites 
+     send(h=62f0, len=10) = [01 80 80 80 80 0f 00 0a ff 00]
+CASE M+Start/m11    mode=11 raw=40000800 calls=2 -> 0 sends | sites 

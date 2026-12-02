@@ -73,7 +73,7 @@ stays in DFU) if the update is interrupted — except during block 0's own write
 
 - Rejects any file whose loader zone is not the stock 2026 one or whose encrypted app header at 0x4000 is
   not stock (catches the decrypted working files sitting next to the real zips); unknown builds need
-  `--unknown-image` (known: 0.10, 0.14, 0.15 by sha256).
+  `--unknown-image` (known: 0.10, 0.14, 0.15, 0.17, 0.18 by sha256).
 - Stops before erasing unless C0 returns the expected zone (`--accept-zone` overrides).
 - **Block 0 header chunk written last.** The APK writes block 0 front to back, so after its first
   41-byte packet the header is valid over a still-empty block → a cut there boots into 0xFF code with no
@@ -89,6 +89,10 @@ stays in DFU) if the update is interrupted — except during block 0's own write
   strict simulated bootloader (erased, partly different and identical flash; 4 KB and 256 B blocks).
 - `g9flash.py dryrun 0.15.zip --current 0.10.zip` (0.14 gives the same numbers) (zone 0x4000/0x1000/0x1000): 5 of 59 blocks differ →
   6 erases, 600 writes; power-cut states 5 old app / 605 stay-in-DFU / 5 new app / 0 unsafe.
+- `g9flash.py dryrun 0.17.zip --current 0.15.zip`: 2 of 59 blocks differ → 3 erases, 300 writes;
+  5 old app / 302 stay-in-DFU / 5 new app / 0 unsafe.
+- `g9flash.py dryrun 0.18.zip --current 0.15.zip`: 3 of 59 blocks differ → 4 erases, 400 writes;
+  5 old app / 403 stay-in-DFU / 5 new app / 0 unsafe.
 - Use: `switch --yes`, then `flash <zip>` without `--yes`; check the printed zone is
   `upgrade_addr=0x4000 eoffset=0x1000 align=0x1000` before typing YES. Mains-powered PC, no hub.
 

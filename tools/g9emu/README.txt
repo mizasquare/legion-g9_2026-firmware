@@ -51,6 +51,18 @@ M GATE (added 2026-12-01 after an external review; mcases.sh, results/mcases_*.t
   no exceptions; plain cases.sh output identical to 0.14 (results/cases_015.txt, log_015.txt).
   .m10 (M + right stick hue) is verified statically only.
 
+0.17 FACE-BUTTON LAYER (2026-12-02; mcases.sh now runs 0.14 / 0.15 / 0.17, 8 cases added to cases.txt)
+  Image: firmware2026/ota_combo2026_017_plain.bin (g9fw2026.py decrypt of the 0.17 ota.bin). No faults.
+  0.17: M+X / M+A / M+B -> 03 10 / 03 08 / 03 20 then 03 00, face byte 0 while M held; M+Y -> hat 0x4f
+  (button 19 only); M+X+A -> nothing; M+Left / M+Up -> plain hat 06 / 00; mode 11 M+X -> 03 10, 03 00.
+  0.15 on the same cases: face buttons pass through, M+Left still nav, M+Up button 19 (unchanged).
+
+0.18 (2026-12-02; mcases.sh runs 0.14 / 0.15 / 0.17 / 0.18, 4 cases added)
+  Image: firmware2026/ota_combo2026_018_plain.bin. No faults. M+X / M+A / M+B unchanged from 0.17.
+  M+Y -> 03 40 (consumer 0x2A2) then 03 00, no button 19; M+Start -> hat 0x4f (button 19 only), Start
+  bit hidden; Start alone -> Start reported. The report descriptor change (.rd1/.cdesc, 0x2A2) is not
+  modelled here; checked with hidtools (report 1 = 10 bytes, report 3 = 2 bytes, 03 40 = 0x2A2).
+
 NEGATIVE TESTS (mutants.sh; mutate.py + verdict.py, results/mutants/verdict.txt)
   13 deliberately broken copies of 0.14, each compared with the unbroken 0.14 baseline (boot log, idle RAM
   image, glue cases with an ABI check that r4-r14/sp survive the call). The baseline passes all 24 cases.

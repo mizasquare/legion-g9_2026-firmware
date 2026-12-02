@@ -4,7 +4,7 @@
 /* M at bit 30. When the HID report is built (report builder 0x1e1d0f4, mode 7), copy them into bits */
 /* nothing else uses: left top 23 -> button bit 5 (BTN_Z), right top 24 -> bit 2 (BTN_C); */
 /* the hat byte's 4 padding bits become HID buttons 17-20 via the descriptor edit: */
-/*   left bottom 25 -> 4 (button 17), right bottom 26 -> 5 (button 18), M + d-pad Up -> 6 (button 19). */
+/*   left bottom 25 -> 4 (button 17), right bottom 26 -> 5 (button 18), M + Start -> 6 (button 19). */
 /* M + paddle no longer starts the firmware's own remap recording. */
 /* CAVE: the M+paddle remap-record block at 0x1e1a3f2..0x1e1a449 (88 bytes). Its ONLY entry is the */
 /* branch at 0x1e1a1ea that .mrec turns into a plain goto, so the block is dead (verified: no other */
@@ -23,8 +23,10 @@
 	goto hk
 
 	.section .desc,"a"
-/* @0x1e324d5, report descriptor of report ID 1, after the hat. Was: 4-bit constant padding, then */
-/* buttons 1-16. Now buttons 17-20 in those 4 bits, then buttons 1-16. Same 22 bytes. */
+/* Report descriptor of report ID 1, after the hat. Was: 4-bit constant padding, then buttons 1-16. */
+/* Now buttons 17-20 in those 4 bits, then buttons 1-16. Same 22 bytes. Stock position 0x1e324d5;   */
+/* since 0.18 at 0x1e324d2 because homem2026 .rd1 shortens the sticks/hat part in front of it by 3  */
+/* bytes (build the two patches together).                                                          */
 	.byte 0x05, 0x09, 0x19, 0x11, 0x29, 0x14, 0x25, 0x01, 0x75, 0x01, 0x95, 0x04, 0x81, 0x02
 	.byte 0x19, 0x01, 0x29, 0x10, 0x95, 0x10, 0x81, 0x02
 
@@ -51,12 +53,12 @@ hk:	r1 = RAW
 	r0 <= insert(r2, p:4, l:1)
 	r2 = uextra(r1, p:26, l:1)
 	r0 <= insert(r2, p:5, l:1)
-/* button 19 (BTN_TRIGGER_HAPPY3, Steam Quick Access) = M held + d-pad exactly Up.                */
-/* M alone is not reported: M is the navigation modifier (patches/homem2026), which also hides    */
-/* the d-pad from the hat while M is held, so M+Up sends only button 19.                          */
-	r2 = uextra(r1, p:16, l:4)
-	if (r2 != 1) goto hk_out
+/* button 19 (BTN_TRIGGER_HAPPY3, Steam Quick Access) = M held + Start (bit 11). M alone is not    */
+/* reported: M is the navigation modifier (patches/homem2026), which also hides A/B/X/Y and Start */
+/* from the report while M is held, so M+Start sends only button 19. (M + Y until 0.17.)          */
 	r2 = uextra(r1, p:30, l:1)
+	if (r2 == 0) goto hk_out
+	r2 = uextra(r1, p:11, l:1)
 	r0 <= insert(r2, p:6, l:1)
 hk_out:	b[sp+5] = r0
 	goto HAT_RET
