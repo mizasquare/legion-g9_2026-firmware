@@ -12,8 +12,10 @@ hash, and applies only our patch bytes on top of it.
 > [On the device](#on-the-device)). On Android only two of the four paddles are usable (a platform limit,
 > explained there). The current image is **`legion-g9-2026_firmware_0.18.zip`**: the same firmware with
 > the M layer moved from the d-pad to the face buttons (M + X/A/B/Y), so it works without letting go of
-> the right grip, M + Y as the Android notification shade and button 19 on M + Start. 0.18 is checked
-> statically and in the emulator, **not yet on the device**.
+> the right grip, M + Y as the Android notification shade and button 19 on M + Start. 0.18 is now on
+> the pad. On the test tablet M + Y opens the app list instead of the shade (kernel limit, see below);
+> a key-remapping app turns it into the shade. The rest of the 0.18 layer has not been re-checked item
+> by item on the device.
 > Flashing is still the only step that can brick a pad; read
 > [docs/recovery.md](docs/recovery.md) and keep a recovery rig ready before you flash.
 > **Only for the G9 2026** (`3537:1136`): do not flash it on a 2025 G9 or a G9 Wuji.
@@ -52,8 +54,14 @@ M + d-pad Left/Down/Right/Up. Both thumbs then had to be on the left side, which
 M + Y sends HID consumer usage 0x2A2 (AC Desktop Show All Applications). Linux turns it into
 `KEY_ALL_APPLICATIONS` (204), and AOSP `Generic.kl` maps key 204 to `NOTIFICATION`, which toggles the
 notification shade. The same `Generic.kl` also has a fallback rule that maps usage 0x0c02A2 to
-`ALL_APPS`; if that rule wins on a given phone, M + Y opens the app list instead. Not yet tried on a
-device.
+`ALL_APPS`; if that rule wins on a given phone, M + Y opens the app list instead.
+
+On the test tablet M + Y opens the **app list**. The kernel's `hid-input.c` maps consumer 0x2A2 to a
+key only from Linux 6.1 on (v5.10 and v5.15 have no `case 0x2a2`), so on an older kernel Android gets
+no key code and falls back to the `ALL_APPS` usage rule. No other HID usage reaches key 204 on those
+kernels, so the firmware cannot open the shade there. Workaround that works: remap the app-list key to
+"open notification shade" with [Key Mapper](https://github.com/keymapperorg/KeyMapper) (accessibility
+service, no root). On a 6.1+ kernel the shade should open without it (not tried).
 
 Details and the exact patch sites are in each patch's design note:
 [patches/paddles2026/DESIGN.txt](patches/paddles2026/DESIGN.txt),
@@ -139,7 +147,8 @@ work as on stock. In use, M + d-pad turned out awkward (M and the d-pad are both
 moves the layer to M + X/A/B/Y. Only the layer code changed (the same send path, now testing the face
 buttons). 0.18 adds M + Y = notification shade (one more consumer bit, made room for by dropping two
 redundant items from the report descriptor; total length unchanged) and moves button 19 to M + Start.
-The table above is for 0.15; 0.17/0.18's face-button layer is checked only in the emulator so far.
+The table above is for 0.15. 0.18 is now on the pad; its M + Y result is described under M button
+above, and the rest of its face-button layer has not been re-checked item by item.
 
 **Android limit:** Android names only HID gamepad buttons 1-15. The kernel turns buttons 17-20 into
 `BTN_TRIGGER_HAPPY*`, which AOSP `Generic.kl` does not map, so apps get keycode 0 ("Btn0" in Steam).

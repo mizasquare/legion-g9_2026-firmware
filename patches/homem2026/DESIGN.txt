@@ -138,7 +138,7 @@ M LAYER 0.17 (built 2026-12-02; checked statically and in the emulator, not yet 
   Stock M + A/B/X/Y functions (turbo .m2, M+A long .m4) were already removed, so nothing else in the
   firmware reacts to these chords.
 
-0.18 (built 2026-12-02; checked statically and in the emulator, not yet on the device)
+0.18 (built 2026-12-02; checked statically and in the emulator; flashed, M + Y result below)
   Plaintext diff vs 0.17: hk 0x1e1a426..0x1e1a43d, .nav 0x1e1e046..0x1e1e0b1, report descriptor
   0x1e324a8..0x1e3251b (only). 351 bytes changed vs stock in 27 blocks.
   Re-disassembled nav: nmode 0x1e1e048, n1-n3/n5 chain, nsend 0x1e1e074, ndone 0x1e1e0ae, call ->
@@ -148,6 +148,12 @@ M LAYER 0.17 (built 2026-12-02; checked statically and in the emulator, not yet 
   Emulator (mcases.sh, 0.14 / 0.15 / 0.17 / 0.18, no faults), 0.18: M+X/A/B as 0.17; M+Y -> 03 40 then
   03 00 (no button 19); M+Start -> hat 0x4f, Start hidden; Start alone -> Start reported.
   PC flasher dry run 0.15 -> 0.18: 3 of 59 blocks, 4 erases, 400 writes, 0 unsafe power-cut states.
+  On the device (0.18 flashed over 0.15, Android tablet): M + Y opens the APP LIST, not the shade.
+  Linux hid-input.c maps consumer 0x2A2 (-> KEY_ALL_APPLICATIONS 204) only from v6.1; v5.10/v5.15
+  have no case 0x2a2 and nothing else produces key 204, so on those kernels Android gets no key code
+  and Generic.kl's "key usage 0x0c02A2 ALL_APPS FALLBACK_USAGE_MAPPING" applies. Not fixable in the
+  firmware for such kernels; Key Mapper (accessibility app) remapping ALL_APPS -> notification shade
+  works. Expected to open the shade directly on a 6.1+ kernel (untested).
 
 ON THE DEVICE (0.15 flashed 2026-12-01 with tools/g9flash.py over the factory 0.08; HID reports read
 on Windows, if0. This is the d-pad layer; 0.17's face-button layer is not on the device yet)
