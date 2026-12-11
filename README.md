@@ -91,7 +91,9 @@ py -3 tools/g9fw2026.py recovery legion-g9-2026_firmware_0.10.zip   # stock imag
 
 The patch bytes assembled from the `.s` sources are committed in each `edits.txt`, so building does not
 need the JieLi toolchain; `tools/assemble.sh <name>` regenerates them. The loader zone is never
-touched, so a patched app can never hard-brick the pad (MaskROM stays reachable).
+touched, so a patched app can never hard-brick the pad (MaskROM stays reachable). Each `edits.txt`
+starts with a `#target` line naming the official image its offsets belong to, and both build tools
+refuse a file made for the other model (2025 patches on the 2026 image or the reverse) or without one.
 
 ## Flashing
 

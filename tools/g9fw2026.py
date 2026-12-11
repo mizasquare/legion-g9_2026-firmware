@@ -25,7 +25,7 @@ import urllib.request
 import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from g9fw import decrypt, apply_edits, read_edits, write_zip, APP0  # model-independent crypto
+from g9fw import decrypt, apply_edits, read_edits, write_zip, check_target, APP0  # model-independent
 
 MODEL = "legion-g9-2026"
 STOCK_VERSION = "0.10"
@@ -89,6 +89,8 @@ def cmd_repackage(args):
 def cmd_build(args):
     ota = read_stock(args.stock)
     check_version(args.version)
+    for path in args.edits:
+        check_target(path, MODEL, STOCK_VERSION, STOCK_OTA_SHA256)
     edits = [edit for path in args.edits for edit in read_edits(path)]
     spans = sorted((offset, offset + len(data)) for offset, data in edits)
     for (_, end), (start, _) in zip(spans, spans[1:]):

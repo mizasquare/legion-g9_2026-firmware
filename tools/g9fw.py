@@ -97,6 +97,31 @@ def read_edits(path):
     return edits
 
 
+def read_target(path):
+    """The `#target <model> <version> <ota.bin sha256>` line of an edits file, or None."""
+    for line in open(path):
+        if line.startswith("#target"):
+            parts = line.split()
+            if len(parts) != 4:
+                sys.exit(f"{path}: malformed #target line (expected: #target <model> <version> <ota sha256>)")
+            return parts[1], parts[2], parts[3].lower()
+    return None
+
+
+def check_target(path, model, version, ota_sha256):
+    """Refuse an edits file made for another official image: its offsets would land in unrelated code.
+
+    The build tools only accept their own official image (checked by hash), so a matching target also
+    fixes the original bytes at every edit site."""
+    target = read_target(path)
+    if target is None:
+        sys.exit(f"{path}: no '#target <model> <version> <ota sha256>' line, so it is unknown which "
+                 "official image its offsets belong to: refusing")
+    if target[2] != ota_sha256:
+        sys.exit(f"{path}: made for {target[0]} {target[1]}, not {model} {version}: refusing "
+                 "(its offsets would land in unrelated code)")
+
+
 def apply_edits(ota, edits):
     plain = decrypt(ota)
     expected = bytearray(plain)
@@ -133,6 +158,8 @@ def cmd_recovery(args):
 
 def cmd_build(args):
     ota = read_stock(args.stock)
+    for path in args.edits:
+        check_target(path, "legion-g9", STOCK_VERSION, STOCK_OTA_SHA256)
     edits = [edit for path in args.edits for edit in read_edits(path)]
     spans = sorted((offset, offset + len(data)) for offset, data in edits)
     for (_, end), (start, _) in zip(spans, spans[1:]):

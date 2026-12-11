@@ -13,7 +13,9 @@ XIP=$((0x1dfc000))   # file offset = address - XIP
 
 "$T/clang" -target pi32v2 -mcpu=r3 -integrated-as -c "$DIR/$NAME.s" -o "$WORK/$NAME.o"
 "$T/ld" -T "$DIR/$NAME.ld" "$WORK/$NAME.o" -o "$WORK/$NAME.elf"
-: > "$WORK/edits.txt"
+# Keep the #target line (official image these offsets belong to); the build tools refuse a file without it.
+grep '^#target ' "$DIR/edits.txt" > "$WORK/edits.txt" \
+  || { echo "$DIR/edits.txt: add a '#target <model> <version> <ota sha256>' line first" >&2; exit 1; }
 # One line per output section, in the linker script order.
 for section in $(grep -o '^ *\.[a-z0-9]* *0x' "$DIR/$NAME.ld" | awk '{print $1}'); do
   address=$(grep -E "^ *\\$section +0x" "$DIR/$NAME.ld" | awk '{print $2}')
