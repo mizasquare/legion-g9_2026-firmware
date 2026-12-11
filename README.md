@@ -66,6 +66,11 @@ Details and the exact patch sites are in each patch's design note:
 [patches/paddles2026/DESIGN.txt](patches/paddles2026/DESIGN.txt),
 [patches/homem2026/DESIGN.txt](patches/homem2026/DESIGN.txt).
 
+The 2025 G9 patches inherited from upstream ([patches/perled/](patches/perled/),
+[patches/paddles/](patches/paddles/), [docs/perled.md](docs/perled.md), [docs/paddles.md](docs/paddles.md),
+[tools/tablet/](tools/tablet/)) are kept for reference only. They are not part of the 2026 build, and
+per-LED lighting is not a goal of this Android-oriented firmware.
+
 ## Build
 
 Needs a real Python 3 (on Windows use `py -3`; the `python` on PATH may be the Store stub).
