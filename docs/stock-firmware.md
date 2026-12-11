@@ -10,7 +10,7 @@ Notes from reading the two official images side by side, before porting any patc
 | `ota.bin` | 0x40000 bytes | 0x3F000 bytes (0.08: 0x40000) |
 | RAM image copied to address 0 at boot | from `0x1e36ae4`, 0x4520 bytes | from `0x1e365f4`, 0x4540 bytes |
 
-**Nothing here was run on hardware.** It is static analysis with a community disassembler that had several
+**Written before anything was run on hardware.** It is static analysis with a community disassembler that had several
 decoding bugs (fixed in `tools/re/patch_ghidra_jieli.py`). Each section says what was checked directly in
 the listing and what is inferred. Addresses are in the decrypted image (`file offset = address - 0x1dfc000`).
 Where two addresses are given as `a / b`, the first is 2025 and the second is 2026.
@@ -213,6 +213,10 @@ something only while M is held (such as "M + D-pad up = button 19") will not rea
 gate is removed. The flag has no other reader, so making the branch at `0x1e1d368` never taken removes
 it.
 
+Confirmed on a G9 2026 (2026-12-01): build 0.15 removes the gate this way (`homem2026` `.m9`). With it,
+M + A still reports A and the M-layer button 19 reaches the host (in 0.14, without `.m9`, button 19
+never did).
+
 (The M double-tap block, the M + D-pad saturation block, the HOME + D-pad block and the consumer sender
 were checked in the listing. The rest is analyst report, with the bit tests re-read after the disassembler
 fix.)
@@ -413,7 +417,8 @@ Everything that app configures is stored by the second chip and executed by the 
 1. **Image integrity.** The file table holds a CRC16 of the plain `app.bin` (`0x494e` for 2025 0.48,
    `0xd806` for 2026 0.10, both match). `g9fw.py` does not update it, and the 2025 controller runs patched
    images anyway. The 2026 loader was since disassembled ([pc-flasher-notes.md](pc-flasher-notes.md)): its
-   boot decision checks header CRCs only, not the data CRC. Still to be seen on the device.
+   boot decision checks header CRCs only, not the data CRC. Answered on the device: `g9fw2026.py` does
+   not update the CRC either, and the patched 0.15 and 0.18 boot and run on a G9 2026.
 2. **Recovery.** Answered in [dfu-entry-analysis.md](dfu-entry-analysis.md) and
    [pc-flasher-notes.md](pc-flasher-notes.md): DFU (`3537:2003`) is entered by vendor command `03 01` from
    a running app, or by the loader when the app header is invalid. An app that starts and then hangs does
@@ -432,7 +437,7 @@ git clone https://github.com/quarkslab/ghidra-jieli
 python3 tools/re/patch_ghidra_jieli.py ghidra-jieli/data/languages
 mkdir -p $GHIDRA/Ghidra/Processors/JieLi
 cp -r ghidra-jieli/data ghidra-jieli/Module.manifest $GHIDRA/Ghidra/Processors/JieLi/
-python3 tools/g9fw.py decrypt ota.bin plain.bin
+python3 tools/g9fw2026.py decrypt legion-g9-2026_firmware_0.10.zip plain.bin   # 2025: tools/g9fw.py
 GHIDRA=$GHIDRA tools/re/analyze.sh plain.bin out g26_010
 ```
 

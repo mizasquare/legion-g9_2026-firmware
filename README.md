@@ -7,15 +7,14 @@ so the pad is more useful on Steam/handheld Linux and on Android without the Leg
 No firmware is stored in this repo. The build tool downloads the official Lenovo image, checks its
 hash, and applies only our patch bytes on top of it.
 
-> **Status: 0.15 flashed to a physical pad and working** (2026-12-01, one device, via the PC flasher).
-> Every button and M function checked on the device behaves as designed, idle sleep/wake included (see
-> [On the device](#on-the-device)). On Android only two of the four paddles are usable (a platform limit,
-> explained there). The current image is **`legion-g9-2026_firmware_0.18.zip`**: the same firmware with
-> the M layer moved from the d-pad to the face buttons (M + X/A/B/Y), so it works without letting go of
-> the right grip, M + Y as the Android notification shade and button 19 on M + Start. 0.18 is now on
-> the pad. On the test tablet M + Y opens the app list instead of the shade (kernel limit, see below);
-> a key-remapping app turns it into the shade. The rest of the 0.18 layer has not been re-checked item
-> by item on the device.
+> **Status: 0.18 is on a physical pad** (one device, flashed with the PC flasher). The current image is
+> **`legion-g9-2026_firmware_0.18.zip`**, with the M layer on the face buttons (M + X/A/B/Y), so it
+> works without letting go of the right grip. Its predecessor 0.15 (same firmware, M layer on the
+> d-pad) was checked button by button on the device, idle sleep/wake included; 0.18 changes only the
+> layer, so its other items were not re-checked one by one (see [On the device](#on-the-device)).
+> On the test tablet M + Y opens the app list instead of the notification shade (kernel limit, see
+> below); a key-remapping app turns it into the shade. On Android only two of the four paddles are
+> usable (a platform limit, explained below).
 > Flashing is still the only step that can brick a pad; read
 > [docs/recovery.md](docs/recovery.md) and keep a recovery rig ready before you flash.
 > **Only for the G9 2026** (`3537:1136`): do not flash it on a 2025 G9 or a G9 Wuji.
@@ -128,8 +127,13 @@ chip behaves identically.
 
 ## On the device
 
-0.15 was flashed on 2026-12-01 to a pad that ran the factory 0.08 firmware, then checked by reading
-its HID reports on a PC:
+**0.18 (current).** On the pad now. On an Android tablet M + Y opens the app list (see M button above).
+The rest of the face-button layer is the 0.15 send path with other buttons tested, and has not been
+re-checked item by item.
+
+**0.15 (earlier d-pad layer).** Flashed on 2026-12-01 to a pad that ran the factory 0.08 firmware,
+then checked by reading its HID reports on a PC. The M rows below are for the d-pad layer that 0.17
+replaced with M + X/A/B/Y:
 
 | check | result |
 |---|---|
@@ -147,8 +151,6 @@ work as on stock. In use, M + d-pad turned out awkward (M and the d-pad are both
 moves the layer to M + X/A/B/Y. Only the layer code changed (the same send path, now testing the face
 buttons). 0.18 adds M + Y = notification shade (one more consumer bit, made room for by dropping two
 redundant items from the report descriptor; total length unchanged) and moves button 19 to M + Start.
-The table above is for 0.15. 0.18 is now on the pad; its M + Y result is described under M button
-above, and the rest of its face-button layer has not been re-checked item by item.
 
 **Android limit:** Android names only HID gamepad buttons 1-15. The kernel turns buttons 17-20 into
 `BTN_TRIGGER_HAPPY*`, which AOSP `Generic.kl` does not map, so apps get keycode 0 ("Btn0" in Steam).
@@ -159,6 +161,8 @@ a PC or on Linux. Android has no other free gamepad keycode, so this cannot be f
 ## Internals
 
 - [handoff/README.md](handoff/README.md) — environment setup and workflow to continue on another machine.
+- [docs/stock-firmware.md](docs/stock-firmware.md) — how the stock 2025 and 2026 firmware work (input
+  path, M gate, Home handling, lighting, second chip), with the Ghidra scripts in [tools/re/](tools/re/).
 - [docs/dfu-entry-analysis.md](docs/dfu-entry-analysis.md) — update/DFU-entry reverse engineering and the
   recovered loader-zone cipher.
 - [docs/sfc-key.md](docs/sfc-key.md) — the app-zone encryption (an obfuscation, not real protection).

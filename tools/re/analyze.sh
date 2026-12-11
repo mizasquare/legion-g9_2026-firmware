@@ -2,7 +2,7 @@
 # Disassemble and decompile a decrypted G9 image with Ghidra (headless).
 #   GHIDRA=~/ghidra_11.3.1_PUBLIC tools/re/analyze.sh ota_plain.bin out_dir tag
 # Writes out_dir/tag.lst (listing), tag.c (decompiler output) and tag.funcs (function list with callers
-# and callees). ota_plain.bin comes from `tools/g9fw.py decrypt`. Needs the pi32v2 language of
+# and callees). ota_plain.bin comes from `tools/g9fw2026.py decrypt` (2025: `tools/g9fw.py`). Needs the pi32v2 language of
 # quarkslab/ghidra-jieli installed in Ghidra and fixed with patch_ghidra_jieli.py: see docs/stock-firmware.md.
 set -euo pipefail
 G=${GHIDRA:?set GHIDRA to the Ghidra install directory}

@@ -1,5 +1,6 @@
 Home/M patch — 2026 (legion-g9-2026 0.10)   STATUS: current build (with paddles2026)
-legion-g9-2026_firmware_0.18.zip, statically verified and emulated, NOT YET FLASHED.
+legion-g9-2026_firmware_0.18.zip, statically verified and emulated, now ON THE DEVICE (see the end;
+only M + Y was checked there, the rest of the layer not item by item).
   zip sha256    524979b094bca346735d8242d2dcca6ae14689aad0b37f30a15c7402c04c2bd50
   ota.bin sha256 490e71bdb29e52b224cce9768774c7ffc3d40cf51daaaa4910f48aaad57b58be
   0.18 = 0.17 + M + Y = notification shade (consumer 0x2A2) and button 19 moved to M + Start
@@ -31,7 +32,8 @@ CONSUMER REPORT ID 3 (if0 collection 2), after .cdesc:
   `case 0x2a2`) -> Generic.kl `key 204 NOTIFICATION` -> PhoneWindowManager toggleNotificationPanel()
   on key-up. Generic.kl also has `key usage 0x0c02A2 ALL_APPS FALLBACK_USAGE_MAPPING`; which rule wins
   was not confirmed from source (the name suggests the usage rule is only a fallback for kernels that
-  do not map 0x2A2). Worst case M + Y opens the all-apps list. Check on the device.
+  do not map 0x2A2). Worst case M + Y opens the all-apps list. On the device (tablet, pre-6.1 kernel):
+  app list, because hid-input.c maps 0x2A2 only from Linux 6.1 on (see README).
   Vol- and Power are still needed (M double-press screenshot 03 05), so no consumer bit was freed.
   Stock sends kept as-is:
   03 01 Vol-, 03 02 Vol+, 03 05 Vol-+Power (= Android screenshot chord), 03 08 AC Home, 03 00 release.
@@ -156,7 +158,7 @@ M LAYER 0.17 (built 2026-12-02; checked statically and in the emulator, not yet 
   works. Expected to open the shade directly on a 6.1+ kernel (untested).
 
 ON THE DEVICE (0.15 flashed 2026-12-01 with tools/g9flash.py over the factory 0.08; HID reports read
-on Windows, if0. This is the d-pad layer; 0.17's face-button layer is not on the device yet)
+on Windows, if0. This is the d-pad layer that 0.17 replaced; see 0.18 below)
   - descriptors: consumer collection = Vol-, Vol+, Power, AC Home, AC Back (0x224), 0x29F (.cdesc live)
   - Home alone -> BTN13 immediately (.h2); Home + A -> BTN1 + BTN13 (.h3)
   - M + Left / Down / Right -> 03 10 / 03 08 / 03 20, each followed by 03 00; no hat change (.nav)
@@ -169,3 +171,8 @@ on Windows, if0. This is the d-pad layer; 0.17's face-button layer is not on the
     before every patch site; no changed byte is in the sleep/power-off/boot code)
   - Button 19 is above Android's mapped gamepad range (see paddles2026 DESIGN.txt): keycode 0 on
     Android, usable only where the raw HID report is read (Steam on a PC / Linux).
+
+ON THE DEVICE, 0.18 (face-button layer, now on the pad)
+  - Android tablet: M + Y opens the app list, not the notification shade (kernel before 6.1 has no
+    `case 0x2a2`, so Android falls back to the usage rule ALL_APPS). Key Mapper can remap it to the shade.
+  - M + X/A/B and M + Start not re-checked item by item; same send path as the checked 0.15 layer.
